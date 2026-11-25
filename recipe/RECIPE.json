@@ -1,0 +1,279 @@
+{
+ "schema": "readystack.recipe.v1",
+ "slug": "docuseal",
+ "tag": "3.3.8-CE-alpine-r1",
+ "tarball": "ReadyStack-docuseal-3.3.8-CE-alpine-r1.tar.gz",
+ "tarball_sha256": "210d9c0efb3c50374031336c46d6201f3cef02357b7d553ffc8cec89ab4aba11",
+ "kit_root": "3.3.8-CE-alpine-r1",
+ "generated_at": "2026-11-23T06:13:54Z",
+ "generator": "KitForge release/recipe_publish.py",
+ "dockerfile": "Dockerfile.offline.pinned",
+ "build_script": "BUILD_OFFLINE.sh",
+ "preview_lines": 24,
+ "pins": {
+  "upstream": {
+   "repo": "https://github.com/docusealco/docuseal",
+   "ref": "3.3.8",
+   "commit": "a628dd30daafde9f2e7b9ef161a3a9b7c6f4d9fc",
+   "url": "https://github.com/docusealco/docuseal/tree/a628dd30daafde9f2e7b9ef161a3a9b7c6f4d9fc",
+   "from": "docs/provenance/BUILD_RECIPE.json"
+  },
+  "fetches": [
+   {
+    "kind": "git",
+    "url": "https://github.com/docusealco/docuseal",
+    "ref": "3.3.8"
+   },
+   {
+    "kind": "http",
+    "url": "https://github.com/satbyy/go-noto-universal/releases/download/v7.0/GoNotoKurrent-Regular.ttf"
+   },
+   {
+    "kind": "http",
+    "url": "https://github.com/satbyy/go-noto-universal/releases/download/v7.0/GoNotoKurrent-Bold.ttf"
+   },
+   {
+    "kind": "http",
+    "url": "https://raw.githubusercontent.com/impallari/DancingScript/09b7abf420f296894dc6c878e7b0da4f9f8d27a6/fonts/DancingScript-Regular.otf"
+   },
+   {
+    "kind": "http",
+    "url": "https://raw.githubusercontent.com/impallari/DancingScript/09b7abf420f296894dc6c878e7b0da4f9f8d27a6/OFL.txt"
+   },
+   {
+    "kind": "http",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/LICENSE"
+   },
+   {
+    "kind": "http",
+    "url": "https://github.com/docusealco/fields-detection/releases/download/2.0.0/model_704_int8.onnx"
+   }
+  ],
+  "bases": [
+   {
+    "ref": "ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67",
+    "image": "ruby:4.0.10-alpine",
+    "digest": "sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67"
+   }
+  ],
+  "toolchain": {
+   "buildkit": "moby/buildkit:v0.31.2",
+   "buildkit_image_digest": "sha256:e0e67ea9c4bb07bdef683e29f70f3b623d1eb9c82274a9ec04e6bb0511449fb0"
+  },
+  "build_method": "source-rebuild-ruby",
+  "source_date_epoch": 1795311451,
+  "source_date_epoch_utc": "2026-11-22T01:37:31Z",
+  "target": {
+   "image_manifest_digest": "sha256:1edba6d16f30502c2b2765c3dd4ecbb6a1b61445f4802025630cc3162efab0fc",
+   "config_digest": "sha256:d1892faf3bb6ef7c4c8f259e3ff067601b37ea9efe2748a19c4ff51a67f403ff",
+   "image": "readystack/docuseal:3.3.8-CE-alpine-r1"
+  },
+  "checksummed_files": 1240
+ },
+ "files": [
+  {
+   "path": "BASES.tsv",
+   "size": 133,
+   "sha256": "116f861883bc9fa4d2b59f466b83775340376c18defd6a2438780e58cd2f90ae",
+   "lines": 1,
+   "public": "full"
+  },
+  {
+   "path": "BUILD_OFFLINE.sh",
+   "size": 8856,
+   "sha256": "6ab4f08a6ec775b32d854f03413b30ecfe555ddba78cf0de956235f5a2a39542",
+   "lines": 162,
+   "public": "preview",
+   "preview_lines": 24
+  },
+  {
+   "path": "CHECKSUMS.sha256",
+   "size": 170491,
+   "sha256": "f58c38030e38811982583c4f6ab83560e95355f562985c1660b7b5f2311e9ba7",
+   "lines": 1240,
+   "public": "account"
+  },
+  {
+   "path": "DOCKERFILE_NAME.txt",
+   "size": 26,
+   "sha256": "9aadd1ede68e016a6f163c97befc5ff2fcdc8ebd4f84b108dba63cb195fa8c84",
+   "lines": 1,
+   "public": "full"
+  },
+  {
+   "path": "Dockerfile",
+   "size": 6730,
+   "sha256": "4fd332de2393a50c5ca53a1ccc2937faec66c2b214afb023ce14e66982cc9075",
+   "lines": 83,
+   "public": "account"
+  },
+  {
+   "path": "Dockerfile.offline",
+   "size": 6730,
+   "sha256": "4fd332de2393a50c5ca53a1ccc2937faec66c2b214afb023ce14e66982cc9075",
+   "lines": 83,
+   "public": "account"
+  },
+  {
+   "path": "Dockerfile.offline.pinned",
+   "size": 6730,
+   "sha256": "4fd332de2393a50c5ca53a1ccc2937faec66c2b214afb023ce14e66982cc9075",
+   "lines": 83,
+   "public": "preview",
+   "preview_lines": 24
+  },
+  {
+   "path": "Dockerfile.vendor",
+   "size": 24042,
+   "sha256": "32b12c1144154b32d8159914d1ebc5c51cfbb422df3c5189a240e716cfdb1557",
+   "lines": 293,
+   "public": "account"
+  },
+  {
+   "path": "FILE_MODES.tsv",
+   "size": 98828,
+   "sha256": "37263b880b350f5a97b2aa0dc0ba4962ae0043f01f2685d81e4006076cf2ec73",
+   "lines": 1391,
+   "public": "account"
+  },
+  {
+   "path": "MANIFEST.txt",
+   "size": 86201,
+   "sha256": "9387014aa4588428eb910d530b567830c8bdbada14a36f5417fc5e9bee64235c",
+   "lines": 1242,
+   "public": "account"
+  },
+  {
+   "path": "README.md",
+   "size": 3249,
+   "sha256": "ccfce43e1704660d302665fffceda5035eae2726ec24c575df8d0f5739d1c068",
+   "lines": 39,
+   "public": "account"
+  },
+  {
+   "path": "SOURCE_DATE_EPOCH.txt",
+   "size": 11,
+   "sha256": "5127d08da1c3b8a4baeac80fbd1c361383040bbc119f4ab30ef6daed5e90449c",
+   "lines": 1,
+   "public": "full"
+  },
+  {
+   "path": "TARGET_DIGEST.txt",
+   "size": 272,
+   "sha256": "92392b4d2634cfc2924874cea032935b557b7e78ec6596ba4eab8cfcc7ab46e4",
+   "lines": 6,
+   "public": "full"
+  },
+  {
+   "path": "VERIFY_OFFLINE.sh",
+   "size": 10153,
+   "sha256": "3e8184ea230cfd8f41f977e26be6bf7bd03112c396c517837ce0c7de4f7399dd",
+   "lines": 165,
+   "public": "account"
+  },
+  {
+   "path": "docs/PROVENANCE.md",
+   "size": 3090,
+   "sha256": "6d3ebaaeadcec668c1ea40b6b7597ab5a907837aaaa36ced1f294d5456a226cf",
+   "lines": 37,
+   "public": "account"
+  },
+  {
+   "path": "docs/REBUILD.md",
+   "size": 6054,
+   "sha256": "3def25269a0ed226450a143cb2d8665dd458a4b3941c30647ebc12d74dfcf394",
+   "lines": 60,
+   "public": "account"
+  },
+  {
+   "path": "docs/VERIFY.md",
+   "size": 2004,
+   "sha256": "2de586f9a102aa734ef0bb8a99985297f32ea1326d846474c8854f20715472d1",
+   "lines": 34,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/BASE_IMAGE_DIGESTS.lock",
+   "size": 51,
+   "sha256": "96576211020fbb350842133a8fdbaa021a65bd4d3fa996e6821191d10f037648",
+   "lines": 2,
+   "public": "full"
+  },
+  {
+   "path": "docs/provenance/BUILD_RECIPE.json",
+   "size": 16452,
+   "sha256": "6ebbc974364437d22fe372e064e8882842df7adb061b6c3ba9dacf349102e598",
+   "lines": 374,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/CUSTODY_INPUTS.json",
+   "size": 651,
+   "sha256": "e8b4f9806de92fe62e7644d4e404fe3177194c9286cd607b1cff1b82c525bcb6",
+   "lines": 17,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/SOURCE_FILE_MANIFEST.json",
+   "size": 55247,
+   "sha256": "478e3e0ae2b361cc3735a7c084bdf821b9282c22318ccc62e728d86fb958dc99",
+   "lines": 1149,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/SOURCE_TREE_HASH.json",
+   "size": 309,
+   "sha256": "99791116d7a11446edc19089e11c1a91ba77900795dda5326339d7a1e8a588a1",
+   "lines": 9,
+   "public": "full"
+  },
+  {
+   "path": "docs/provenance/SYSTEM_PINNING.lock",
+   "size": 105,
+   "sha256": "998caf54cfeea05f7ef929adb9502e16305bf9c81ff788de86e1a8d49d8b9fcb",
+   "lines": 11,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/TOOLCHAIN.lock",
+   "size": 15862,
+   "sha256": "e6314f453f69298279c2ee9e74d2330ed5b9107023aa366beccdb77af55298fe",
+   "lines": 382,
+   "public": "account"
+  },
+  {
+   "path": "rebuild.json",
+   "size": 1158,
+   "sha256": "0080f954df7a157a3d97125e890f39fc2f7c6b0a1c08ec89dcb57f4e10a1695b",
+   "lines": 33,
+   "public": "account"
+  },
+  {
+   "path": "toolchain/BUILDKIT_TAG.txt",
+   "size": 22,
+   "sha256": "fcd530eeb02b063d2f047adad6eef896422a8e8d558513e5f09b2a262be32573",
+   "lines": 1,
+   "public": "full"
+  }
+ ],
+ "skipped": [],
+ "kit_adds": {
+  "bases": {
+   "files": 8,
+   "bytes": 52667759
+  },
+  "docs": {
+   "files": 1202,
+   "bytes": 9154875
+  },
+  "toolchain": {
+   "files": 1,
+   "bytes": 111529472
+  },
+  "vendored": {
+   "files": 5,
+   "bytes": 207453183
+  }
+ },
+ "redacted_files": 0
+}

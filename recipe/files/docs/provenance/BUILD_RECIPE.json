@@ -1,0 +1,374 @@
+{
+  "schema": "kitforge.build_recipe.v1",
+  "slug": "docuseal",
+  "image": "readystack/docuseal:3.3.8-CE-alpine-r1",
+  "build_method": "source-rebuild-ruby",
+  "source": {
+    "repo": "https://github.com/docusealco/docuseal",
+    "ref": "3.3.8",
+    "_source_note": "AGPL-3.0 Rails app. Cloned by acquire for LICENSE + CE-audit provenance AND as the build source (the hand-kit vendors gems+node+assets from this tree). Ruby 4.0.10 (Gemfile pin), Vue3+Shakapacker frontend.",
+    "source_date_epoch": 1795311451,
+    "source_date_epoch_provenance": "the time release 3.3.8-CE-alpine-r1 was cut (2026-11-22T01:37:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a628dd30daaf, dated 2026-11-19T10:02:46Z (source.commit_epoch).",
+    "commit": "a628dd30daafde9f2e7b9ef161a3a9b7c6f4d9fc",
+    "vendor_closures": [
+      {
+        "name": "webpack-gems",
+        "dest": "/tmp/gems",
+        "publisher": "rubygems.org (https://rubygems.org)",
+        "resolved_by": "upstream DocuSeal 3.3.8's Gemfile.lock (commit a628dd30), read 2026-11-19",
+        "how": "The vendor stage fetches each gem by its exact version and platform with `gem fetch` (46 files on a build host: nokogiri only for its own CPU), checks them against the sha256 rubygems.org lists for each in one `sha256sum -c`, checks /tmp/gems holds 46 .gem files, and installs them from those local files only (`gem install --local --ignore-dependencies`).",
+        "requested": [
+          "shakapacker"
+        ],
+        "_note": "The gems the vendor stage's webpack build runs (Dockerfile.vendor, the webpack stage): shakapacker and every gem it needs, at the versions upstream 3.3.7's Gemfile.lock records for them (its shakapacker entry and their dependencies, 46 gems; nokogiri once per CPU, the kit fetches the one for the build host). None of them ships: the stage's only output is public/packs. Until 2026-11-02 the stage ran upstream's `gem install shakapacker`, which took rubygems.org's newest shakapacker (10.3.2 since 2026-08-29) and the newest of each gem it needs.",
+        "items": [
+          {
+            "name": "actionpack",
+            "version": "8.1.4.1",
+            "file": "actionpack-8.1.4.1.gem",
+            "url": "https://rubygems.org/downloads/actionpack-8.1.4.1.gem",
+            "sha256": "8c6f2e7cbd2653ef0539bde1ff20eb3e2e264e366affe56f0ba7f06d3670cb4b"
+          },
+          {
+            "name": "actionview",
+            "version": "8.1.4.1",
+            "file": "actionview-8.1.4.1.gem",
+            "url": "https://rubygems.org/downloads/actionview-8.1.4.1.gem",
+            "sha256": "d25b4d9cf8d0c0195ffcfe8b2cf3fcbe6fea54fd7c17f1a9cb8182881463f12b"
+          },
+          {
+            "name": "activesupport",
+            "version": "8.1.4.1",
+            "file": "activesupport-8.1.4.1.gem",
+            "url": "https://rubygems.org/downloads/activesupport-8.1.4.1.gem",
+            "sha256": "16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7"
+          },
+          {
+            "name": "base64",
+            "version": "0.3.0",
+            "file": "base64-0.3.0.gem",
+            "url": "https://rubygems.org/downloads/base64-0.3.0.gem",
+            "sha256": "27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b"
+          },
+          {
+            "name": "bigdecimal",
+            "version": "4.1.3",
+            "file": "bigdecimal-4.1.3.gem",
+            "url": "https://rubygems.org/downloads/bigdecimal-4.1.3.gem",
+            "sha256": "61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66"
+          },
+          {
+            "name": "builder",
+            "version": "3.3.0",
+            "file": "builder-3.3.0.gem",
+            "url": "https://rubygems.org/downloads/builder-3.3.0.gem",
+            "sha256": "497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f"
+          },
+          {
+            "name": "concurrent-ruby",
+            "version": "1.3.8",
+            "file": "concurrent-ruby-1.3.8.gem",
+            "url": "https://rubygems.org/downloads/concurrent-ruby-1.3.8.gem",
+            "sha256": "b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1"
+          },
+          {
+            "name": "connection_pool",
+            "version": "3.0.2",
+            "file": "connection_pool-3.0.2.gem",
+            "url": "https://rubygems.org/downloads/connection_pool-3.0.2.gem",
+            "sha256": "33fff5ba71a12d2aa26cb72b1db8bba2a1a01823559fb01d29eb74c286e62e0a"
+          },
+          {
+            "name": "crass",
+            "version": "1.0.8",
+            "file": "crass-1.0.8.gem",
+            "url": "https://rubygems.org/downloads/crass-1.0.8.gem",
+            "sha256": "7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe"
+          },
+          {
+            "name": "drb",
+            "version": "2.2.3",
+            "file": "drb-2.2.3.gem",
+            "url": "https://rubygems.org/downloads/drb-2.2.3.gem",
+            "sha256": "0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373"
+          },
+          {
+            "name": "erb",
+            "version": "6.0.7",
+            "file": "erb-6.0.7.gem",
+            "url": "https://rubygems.org/downloads/erb-6.0.7.gem",
+            "sha256": "c5ca6dc25b0ef974a44dc8f59fe847577122483b1968a38dec305c60bf91ee92"
+          },
+          {
+            "name": "erubi",
+            "version": "1.13.1",
+            "file": "erubi-1.13.1.gem",
+            "url": "https://rubygems.org/downloads/erubi-1.13.1.gem",
+            "sha256": "a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9"
+          },
+          {
+            "name": "i18n",
+            "version": "1.15.2",
+            "file": "i18n-1.15.2.gem",
+            "url": "https://rubygems.org/downloads/i18n-1.15.2.gem",
+            "sha256": "00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5"
+          },
+          {
+            "name": "io-console",
+            "version": "0.9.5",
+            "file": "io-console-0.9.5.gem",
+            "url": "https://rubygems.org/downloads/io-console-0.9.5.gem",
+            "sha256": "83dd9bbf4c4680416629245b39cd4212eb5f4d9a4ea91804870c1f6b846414d5"
+          },
+          {
+            "name": "irb",
+            "version": "1.18.0",
+            "file": "irb-1.18.0.gem",
+            "url": "https://rubygems.org/downloads/irb-1.18.0.gem",
+            "sha256": "de9454a0703a54704b9811a5ef31a60c86949fbf4013fcf244fabc7c775248e3"
+          },
+          {
+            "name": "json",
+            "version": "3.1.0",
+            "file": "json-3.1.0.gem",
+            "url": "https://rubygems.org/downloads/json-3.1.0.gem",
+            "sha256": "3ce7ccf8fde58960177a3a756c31f292a4c1e1dedee884547096a5b0604e3bd8"
+          },
+          {
+            "name": "logger",
+            "version": "1.7.0",
+            "file": "logger-1.7.0.gem",
+            "url": "https://rubygems.org/downloads/logger-1.7.0.gem",
+            "sha256": "196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203"
+          },
+          {
+            "name": "loofah",
+            "version": "2.25.3",
+            "file": "loofah-2.25.3.gem",
+            "url": "https://rubygems.org/downloads/loofah-2.25.3.gem",
+            "sha256": "545f14eef0cc2a7de80df560530d593232b7c07e515c5c4e37532d9cb5b0185c"
+          },
+          {
+            "name": "minitest",
+            "version": "6.0.6",
+            "file": "minitest-6.0.6.gem",
+            "url": "https://rubygems.org/downloads/minitest-6.0.6.gem",
+            "sha256": "153ea36d1d987a62942382b61075745042a2b3123b1cd48f4c3675af9cc7d6f1"
+          },
+          {
+            "name": "nokogiri-aarch64-linux-musl",
+            "version": "1.19.7-aarch64-linux-musl",
+            "file": "nokogiri-1.19.7-aarch64-linux-musl.gem",
+            "url": "https://rubygems.org/downloads/nokogiri-1.19.7-aarch64-linux-musl.gem",
+            "sha256": "efe0c3602e6e54521bc21c681930ce5568e2d11203de17400710b2b3ca2e4cb4"
+          },
+          {
+            "name": "nokogiri-x86_64-linux-musl",
+            "version": "1.19.7-x86_64-linux-musl",
+            "file": "nokogiri-1.19.7-x86_64-linux-musl.gem",
+            "url": "https://rubygems.org/downloads/nokogiri-1.19.7-x86_64-linux-musl.gem",
+            "sha256": "464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546"
+          },
+          {
+            "name": "package_json",
+            "version": "0.2.0",
+            "file": "package_json-0.2.0.gem",
+            "url": "https://rubygems.org/downloads/package_json-0.2.0.gem",
+            "sha256": "92c022dc2999a9e57e835f1ec1a84c9a6c2be08e0fd68886c6f86d94101b6b4d"
+          },
+          {
+            "name": "pp",
+            "version": "0.6.4",
+            "file": "pp-0.6.4.gem",
+            "url": "https://rubygems.org/downloads/pp-0.6.4.gem",
+            "sha256": "dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570"
+          },
+          {
+            "name": "prettyprint",
+            "version": "0.2.1",
+            "file": "prettyprint-0.2.1.gem",
+            "url": "https://rubygems.org/downloads/prettyprint-0.2.1.gem",
+            "sha256": "d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4"
+          },
+          {
+            "name": "prism",
+            "version": "1.9.0",
+            "file": "prism-1.9.0.gem",
+            "url": "https://rubygems.org/downloads/prism-1.9.0.gem",
+            "sha256": "7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85"
+          },
+          {
+            "name": "racc",
+            "version": "1.8.1",
+            "file": "racc-1.8.1.gem",
+            "url": "https://rubygems.org/downloads/racc-1.8.1.gem",
+            "sha256": "4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f"
+          },
+          {
+            "name": "rack",
+            "version": "3.2.8",
+            "file": "rack-3.2.8.gem",
+            "url": "https://rubygems.org/downloads/rack-3.2.8.gem",
+            "sha256": "1fecc85e463ebc7a2a945fff829ffcd549babeb1556384796fad946c28dc4ec7"
+          },
+          {
+            "name": "rack-proxy",
+            "version": "0.7.7",
+            "file": "rack-proxy-0.7.7.gem",
+            "url": "https://rubygems.org/downloads/rack-proxy-0.7.7.gem",
+            "sha256": "446a4b57001022145d5c3ba73b775f66a2260eaf7420c6907483141900395c8a"
+          },
+          {
+            "name": "rack-session",
+            "version": "2.1.2",
+            "file": "rack-session-2.1.2.gem",
+            "url": "https://rubygems.org/downloads/rack-session-2.1.2.gem",
+            "sha256": "595434f8c0c3473ae7d7ac56ecda6cc6dfd9d37c0b2b5255330aa1576967ffe8"
+          },
+          {
+            "name": "rack-test",
+            "version": "2.3.0",
+            "file": "rack-test-2.3.0.gem",
+            "url": "https://rubygems.org/downloads/rack-test-2.3.0.gem",
+            "sha256": "b118d177cc002c572fc1b6fd8d19c9ed5881a36e8d6f689f9e618f9f861241e8"
+          },
+          {
+            "name": "rackup",
+            "version": "2.3.1",
+            "file": "rackup-2.3.1.gem",
+            "url": "https://rubygems.org/downloads/rackup-2.3.1.gem",
+            "sha256": "6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868"
+          },
+          {
+            "name": "rails-dom-testing",
+            "version": "2.3.0",
+            "file": "rails-dom-testing-2.3.0.gem",
+            "url": "https://rubygems.org/downloads/rails-dom-testing-2.3.0.gem",
+            "sha256": "8acc7953a7b911ca44588bf08737bc16719f431a1cc3091a292bca7317925c1d"
+          },
+          {
+            "name": "rails-html-sanitizer",
+            "version": "1.7.2",
+            "file": "rails-html-sanitizer-1.7.2.gem",
+            "url": "https://rubygems.org/downloads/rails-html-sanitizer-1.7.2.gem",
+            "sha256": "a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424"
+          },
+          {
+            "name": "railties",
+            "version": "8.1.4.1",
+            "file": "railties-8.1.4.1.gem",
+            "url": "https://rubygems.org/downloads/railties-8.1.4.1.gem",
+            "sha256": "ff2ef4b5a62cbc89811f88be11c776e2ed71b14dd012eae6a494d37994aa9782"
+          },
+          {
+            "name": "rake",
+            "version": "13.4.2",
+            "file": "rake-13.4.2.gem",
+            "url": "https://rubygems.org/downloads/rake-13.4.2.gem",
+            "sha256": "cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701"
+          },
+          {
+            "name": "rbs",
+            "version": "4.2.0",
+            "file": "rbs-4.2.0.gem",
+            "url": "https://rubygems.org/downloads/rbs-4.2.0.gem",
+            "sha256": "51f7b886dcc05bc09e10b901daa6a81829f6adc03101d6ca9ea4aac6103e0674"
+          },
+          {
+            "name": "rdoc",
+            "version": "8.1.0",
+            "file": "rdoc-8.1.0.gem",
+            "url": "https://rubygems.org/downloads/rdoc-8.1.0.gem",
+            "sha256": "befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a"
+          },
+          {
+            "name": "reline",
+            "version": "0.7.0",
+            "file": "reline-0.7.0.gem",
+            "url": "https://rubygems.org/downloads/reline-0.7.0.gem",
+            "sha256": "5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d"
+          },
+          {
+            "name": "securerandom",
+            "version": "0.4.1",
+            "file": "securerandom-0.4.1.gem",
+            "url": "https://rubygems.org/downloads/securerandom-0.4.1.gem",
+            "sha256": "cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1"
+          },
+          {
+            "name": "semantic_range",
+            "version": "3.1.1",
+            "file": "semantic_range-3.1.1.gem",
+            "url": "https://rubygems.org/downloads/semantic_range-3.1.1.gem",
+            "sha256": "508333196ef0c7ba33e79579d4df7eb0a41080595e6a655c2515b03d634ec4a9"
+          },
+          {
+            "name": "shakapacker",
+            "version": "9.7.0",
+            "file": "shakapacker-9.7.0.gem",
+            "url": "https://rubygems.org/downloads/shakapacker-9.7.0.gem",
+            "sha256": "4126bf96529fcf84c770c07c8c7310167172e4a8a1a3f71616ea6d247d8ab24f"
+          },
+          {
+            "name": "thor",
+            "version": "1.5.0",
+            "file": "thor-1.5.0.gem",
+            "url": "https://rubygems.org/downloads/thor-1.5.0.gem",
+            "sha256": "e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73"
+          },
+          {
+            "name": "tsort",
+            "version": "0.2.0",
+            "file": "tsort-0.2.0.gem",
+            "url": "https://rubygems.org/downloads/tsort-0.2.0.gem",
+            "sha256": "9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f"
+          },
+          {
+            "name": "tzinfo",
+            "version": "2.0.6",
+            "file": "tzinfo-2.0.6.gem",
+            "url": "https://rubygems.org/downloads/tzinfo-2.0.6.gem",
+            "sha256": "8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b"
+          },
+          {
+            "name": "uri",
+            "version": "1.1.2",
+            "file": "uri-1.1.2.gem",
+            "url": "https://rubygems.org/downloads/uri-1.1.2.gem",
+            "sha256": "89292e98eabbef6248b0a0ed5e7e398e152f83f17560023a6d94a7f492b169fb"
+          },
+          {
+            "name": "useragent",
+            "version": "0.16.11",
+            "file": "useragent-0.16.11.gem",
+            "url": "https://rubygems.org/downloads/useragent-0.16.11.gem",
+            "sha256": "700e6413ad4bb954bb63547fa098dddf7b0ebe75b40cc6f93b8d54255b173844"
+          },
+          {
+            "name": "zeitwerk",
+            "version": "2.8.3",
+            "file": "zeitwerk-2.8.3.gem",
+            "url": "https://rubygems.org/downloads/zeitwerk-2.8.3.gem",
+            "sha256": "2c85125a8467ce069e20123d1e709a08955c9d29c118c25b46b7b7fafdbb92e5"
+          }
+        ]
+      }
+    ],
+    "commit_epoch": 1795082566,
+    "source_date_epoch_basis": "release-cut"
+  },
+  "binaries_from_source": null,
+  "runtime_packages": [
+    "libpq",
+    "vips",
+    "redis",
+    "onnxruntime",
+    "leptonica",
+    "jemalloc",
+    "font-liberation",
+    "font-carlito",
+    "ca-certificates",
+    "curl",
+    "tzdata"
+  ]
+}

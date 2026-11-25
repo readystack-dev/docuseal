@@ -1,0 +1,293 @@
+# =====================================================================
+# VENDOR STAGE (online) — reproduces the upstream DocuSeal 3.3.8 build
+# (docusealco/docuseal @ 3.3.8, AGPL-3.0), applies the Grade-A fixes
+# (Alpine v3.24 security updates with fail-closed floors, purge of Ruby's
+# vulnerable default gems, non-root prep), then EXPORTS the built app tree + gem trees + system
+# blobs + the apk runtime closure so the offline build needs ZERO network.
+# ALPINE/musl stays REQUIRED: 3.3.8's lib/pdfium.rb (only rubocop comments changed since 3.3.1) attaches 9 functions that
+# exist only in DocuSeal's own patched PDFium, published for musl only (an
+# ubuntu:24.04 build was measured 2026-10-10: it built and died at boot with
+# FFI::NotFoundError 'FPDF_HasOnlyDSSChanges'; strategies/docuseal.json _base_note).
+# Every stage that feeds the image runs on the SAME pinned base digest the offline
+# build overlays onto, so the captured system dirs match it file for file.
+#   Export:  docker build -f Dockerfile.vendor --target export -t <tag> . && docker cp
+# =====================================================================
+
+# --- 1) blobs: fonts + ONNX field-detection model + musl pdfium (upstream) ----
+FROM ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67 AS download
+WORKDIR /fonts
+# Every blob is checked against a sha256 (read 2026-11-02). model_704_int8.onnx and pdfium: the digests GitHub lists for
+# those release assets. The DancingScript files and Noto's LICENSE: pinned to the commit their branch named on 2026-11-02
+# (DancingScript master 09b7abf4, 2024-08-12; noto-fonts main ffebf8c1, 2023-01-25), sha256 computed by ReadyStack, and
+# each file's git blob id matches the publisher's tree at that commit. GoNotoKurrent v7.0 (2023): GitHub lists no digest
+# for these older assets, so the sha256 is ReadyStack's own, computed from the release asset on 2026-11-02.
+# Until 2026-11-02 these were fetched with no check, two of them from moving branches.
+RUN apk --no-cache add wget unzip && \
+    wget https://github.com/satbyy/go-noto-universal/releases/download/v7.0/GoNotoKurrent-Regular.ttf && \
+    wget https://github.com/satbyy/go-noto-universal/releases/download/v7.0/GoNotoKurrent-Bold.ttf && \
+    wget https://raw.githubusercontent.com/impallari/DancingScript/09b7abf420f296894dc6c878e7b0da4f9f8d27a6/fonts/DancingScript-Regular.otf && \
+    wget https://raw.githubusercontent.com/impallari/DancingScript/09b7abf420f296894dc6c878e7b0da4f9f8d27a6/OFL.txt && \
+    wget https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/LICENSE && \
+    wget -O /model.onnx "https://github.com/docusealco/fields-detection/releases/download/2.0.0/model_704_int8.onnx" && \
+    printf '%s\n' \
+      "2f2cee5fbb2403df352ca2005247f6c4faa70f3086ebd31b6c62308b5f2f9865  GoNotoKurrent-Regular.ttf" \
+      "6f5ab7b16acedeac76625f75159d9d303be85b291d47376760a1c9f87802853e  GoNotoKurrent-Bold.ttf" \
+      "d71f864af9c13eeb740230fd67309c2390a902dba2326ae06f2275ca52663c6a  DancingScript-Regular.otf" \
+      "6f090277c00af96651ce6dbcc38ff1591047a3bffef486e80b6a32e8276a8201  OFL.txt" \
+      "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb  LICENSE" \
+      "a0a92ef7f50b6e5c707b7da9c59977bc7c9e9d8f85542bd75169c693f5efa4da  /model.onnx" \
+      | sha256sum -c - && \
+    wget -O pdfium-linux.zip "https://github.com/docusealco/pdfium-binaries/releases/download/20260920/pdfium-musl-$(uname -m).zip" && \
+    case "$(uname -m)" in \
+      x86_64)  echo "bbca8a648dbd1ba81f9c6c223f21dc394cf1ad381c6c17d60c6dcc4a7d3a2ae0  pdfium-linux.zip" ;; \
+      aarch64) echo "73b72ed79b9bfdd494dee7e863482c24971a8d4b11f6cd1289aa170d31304a1f  pdfium-linux.zip" ;; \
+    esac | sha256sum -c - && \
+    mkdir -p /pdfium-linux && unzip -q pdfium-linux.zip -d /pdfium-linux
+
+# --- source: pinned clone of docuseal 3.3.8 (self-contained, like opensearch) -
+# alpine/git 2.54.0 by its index digest (Docker Hub's registry, read 2026-11-02): only a git client for the clone below;
+# the tag and the commit check below pin the source, the digest pins the client that fetched it.
+FROM alpine/git:2.54.0@sha256:ac6c828f15d82775d204d3d75112e1d34af8945da80ccf922713c9891ba68e7a AS src
+RUN git clone --depth 1 --branch 3.3.8 https://github.com/docusealco/docuseal /src && \
+    test "$(git -C /src rev-parse HEAD)" = a628dd30daafde9f2e7b9ef161a3a9b7c6f4d9fc && \
+    rm -rf /src/.git
+
+# --- 2) webpack: Vue/Tailwind assets via yarn + shakapacker (upstream) --------
+FROM ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67 AS webpack
+ENV RAILS_ENV=production
+ENV NODE_ENV=production
+WORKDIR /app
+# shakapacker runs the webpack build. Upstream's Dockerfile installs it with `gem install shakapacker`, no version, and so
+# did this kit until 2026-11-02: rubygems.org's newest (10.3.2 since 2026-08-29) and the newest of each gem it needs. Now:
+# shakapacker 9.7.0, the version upstream 3.3.8's Gemfile.lock records (the npm package beside it is 9.5.0), and the 45
+# gems it needs at the versions that Gemfile.lock records (strategies/docuseal.json source.vendor_closures webpack-gems).
+# Each .gem is fetched by exact version and platform and checked against the sha256 rubygems.org lists for it (read
+# 2026-11-02), then installed from the local files only.
+RUN apk add --no-cache nodejs yarn git build-base && \
+    mkdir -p /tmp/gems && cd /tmp/gems && \
+    gem fetch actionpack -v 8.1.4.1 --platform ruby && \
+    gem fetch actionview -v 8.1.4.1 --platform ruby && \
+    gem fetch activesupport -v 8.1.4.1 --platform ruby && \
+    gem fetch base64 -v 0.3.0 --platform ruby && \
+    gem fetch bigdecimal -v 4.1.3 --platform ruby && \
+    gem fetch builder -v 3.3.0 --platform ruby && \
+    gem fetch concurrent-ruby -v 1.3.8 --platform ruby && \
+    gem fetch connection_pool -v 3.0.2 --platform ruby && \
+    gem fetch crass -v 1.0.8 --platform ruby && \
+    gem fetch drb -v 2.2.3 --platform ruby && \
+    gem fetch erb -v 6.0.7 --platform ruby && \
+    gem fetch erubi -v 1.13.1 --platform ruby && \
+    gem fetch i18n -v 1.15.2 --platform ruby && \
+    gem fetch io-console -v 0.9.5 --platform ruby && \
+    gem fetch irb -v 1.18.0 --platform ruby && \
+    gem fetch json -v 3.1.0 --platform ruby && \
+    gem fetch logger -v 1.7.0 --platform ruby && \
+    gem fetch loofah -v 2.25.3 --platform ruby && \
+    gem fetch minitest -v 6.0.6 --platform ruby && \
+    gem fetch package_json -v 0.2.0 --platform ruby && \
+    gem fetch pp -v 0.6.4 --platform ruby && \
+    gem fetch prettyprint -v 0.2.1 --platform ruby && \
+    gem fetch prism -v 1.9.0 --platform ruby && \
+    gem fetch racc -v 1.8.1 --platform ruby && \
+    gem fetch rack -v 3.2.8 --platform ruby && \
+    gem fetch rack-proxy -v 0.7.7 --platform ruby && \
+    gem fetch rack-session -v 2.1.2 --platform ruby && \
+    gem fetch rack-test -v 2.3.0 --platform ruby && \
+    gem fetch rackup -v 2.3.1 --platform ruby && \
+    gem fetch rails-dom-testing -v 2.3.0 --platform ruby && \
+    gem fetch rails-html-sanitizer -v 1.7.2 --platform ruby && \
+    gem fetch railties -v 8.1.4.1 --platform ruby && \
+    gem fetch rake -v 13.4.2 --platform ruby && \
+    gem fetch rbs -v 4.2.0 --platform ruby && \
+    gem fetch rdoc -v 8.1.0 --platform ruby && \
+    gem fetch reline -v 0.7.0 --platform ruby && \
+    gem fetch securerandom -v 0.4.1 --platform ruby && \
+    gem fetch semantic_range -v 3.1.1 --platform ruby && \
+    gem fetch shakapacker -v 9.7.0 --platform ruby && \
+    gem fetch thor -v 1.5.0 --platform ruby && \
+    gem fetch tsort -v 0.2.0 --platform ruby && \
+    gem fetch tzinfo -v 2.0.6 --platform ruby && \
+    gem fetch uri -v 1.1.2 --platform ruby && \
+    gem fetch useragent -v 0.16.11 --platform ruby && \
+    gem fetch zeitwerk -v 2.8.3 --platform ruby && \
+    case "$(uname -m)" in \
+      x86_64)  gem fetch nokogiri -v 1.19.7 --platform x86_64-linux-musl && \
+               echo "464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546  nokogiri-1.19.7-x86_64-linux-musl.gem" > nokogiri.sha256 ;; \
+      aarch64) gem fetch nokogiri -v 1.19.7 --platform aarch64-linux-musl && \
+               echo "efe0c3602e6e54521bc21c681930ce5568e2d11203de17400710b2b3ca2e4cb4  nokogiri-1.19.7-aarch64-linux-musl.gem" > nokogiri.sha256 ;; \
+      *) echo "no pinned nokogiri for $(uname -m)" >&2; exit 1 ;; \
+    esac && \
+    { printf '%s\n' \
+      "8c6f2e7cbd2653ef0539bde1ff20eb3e2e264e366affe56f0ba7f06d3670cb4b  actionpack-8.1.4.1.gem" \
+      "d25b4d9cf8d0c0195ffcfe8b2cf3fcbe6fea54fd7c17f1a9cb8182881463f12b  actionview-8.1.4.1.gem" \
+      "16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7  activesupport-8.1.4.1.gem" \
+      "27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b  base64-0.3.0.gem" \
+      "61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66  bigdecimal-4.1.3.gem" \
+      "497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f  builder-3.3.0.gem" \
+      "b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1  concurrent-ruby-1.3.8.gem" \
+      "33fff5ba71a12d2aa26cb72b1db8bba2a1a01823559fb01d29eb74c286e62e0a  connection_pool-3.0.2.gem" \
+      "7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe  crass-1.0.8.gem" \
+      "0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373  drb-2.2.3.gem" \
+      "c5ca6dc25b0ef974a44dc8f59fe847577122483b1968a38dec305c60bf91ee92  erb-6.0.7.gem" \
+      "a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9  erubi-1.13.1.gem" \
+      "00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5  i18n-1.15.2.gem" \
+      "83dd9bbf4c4680416629245b39cd4212eb5f4d9a4ea91804870c1f6b846414d5  io-console-0.9.5.gem" \
+      "de9454a0703a54704b9811a5ef31a60c86949fbf4013fcf244fabc7c775248e3  irb-1.18.0.gem" \
+      "3ce7ccf8fde58960177a3a756c31f292a4c1e1dedee884547096a5b0604e3bd8  json-3.1.0.gem" \
+      "196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203  logger-1.7.0.gem" \
+      "545f14eef0cc2a7de80df560530d593232b7c07e515c5c4e37532d9cb5b0185c  loofah-2.25.3.gem" \
+      "153ea36d1d987a62942382b61075745042a2b3123b1cd48f4c3675af9cc7d6f1  minitest-6.0.6.gem" \
+      "92c022dc2999a9e57e835f1ec1a84c9a6c2be08e0fd68886c6f86d94101b6b4d  package_json-0.2.0.gem" \
+      "dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570  pp-0.6.4.gem" \
+      "d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4  prettyprint-0.2.1.gem" \
+      "7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85  prism-1.9.0.gem" \
+      "4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f  racc-1.8.1.gem" \
+      "1fecc85e463ebc7a2a945fff829ffcd549babeb1556384796fad946c28dc4ec7  rack-3.2.8.gem" \
+      "446a4b57001022145d5c3ba73b775f66a2260eaf7420c6907483141900395c8a  rack-proxy-0.7.7.gem" \
+      "595434f8c0c3473ae7d7ac56ecda6cc6dfd9d37c0b2b5255330aa1576967ffe8  rack-session-2.1.2.gem" \
+      "b118d177cc002c572fc1b6fd8d19c9ed5881a36e8d6f689f9e618f9f861241e8  rack-test-2.3.0.gem" \
+      "6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868  rackup-2.3.1.gem" \
+      "8acc7953a7b911ca44588bf08737bc16719f431a1cc3091a292bca7317925c1d  rails-dom-testing-2.3.0.gem" \
+      "a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424  rails-html-sanitizer-1.7.2.gem" \
+      "ff2ef4b5a62cbc89811f88be11c776e2ed71b14dd012eae6a494d37994aa9782  railties-8.1.4.1.gem" \
+      "cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701  rake-13.4.2.gem" \
+      "51f7b886dcc05bc09e10b901daa6a81829f6adc03101d6ca9ea4aac6103e0674  rbs-4.2.0.gem" \
+      "befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a  rdoc-8.1.0.gem" \
+      "5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d  reline-0.7.0.gem" \
+      "cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1  securerandom-0.4.1.gem" \
+      "508333196ef0c7ba33e79579d4df7eb0a41080595e6a655c2515b03d634ec4a9  semantic_range-3.1.1.gem" \
+      "4126bf96529fcf84c770c07c8c7310167172e4a8a1a3f71616ea6d247d8ab24f  shakapacker-9.7.0.gem" \
+      "e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73  thor-1.5.0.gem" \
+      "9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f  tsort-0.2.0.gem" \
+      "8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b  tzinfo-2.0.6.gem" \
+      "89292e98eabbef6248b0a0ed5e7e398e152f83f17560023a6d94a7f492b169fb  uri-1.1.2.gem" \
+      "700e6413ad4bb954bb63547fa098dddf7b0ebe75b40cc6f93b8d54255b173844  useragent-0.16.11.gem" \
+      "2c85125a8467ce069e20123d1e709a08955c9d29c118c25b46b7b7fafdbb92e5  zeitwerk-2.8.3.gem"; \
+      cat nokogiri.sha256; } | sha256sum -c - && \
+    test "$(ls -1 *.gem | wc -l)" = 46 && \
+    gem install --local --ignore-dependencies --no-document ./*.gem && \
+    cd / && rm -rf /tmp/gems
+COPY --from=src /src/package.json /src/yarn.lock ./
+RUN yarn install --network-timeout 1000000
+COPY --from=src /src/bin/shakapacker ./bin/shakapacker
+COPY --from=src /src/config/webpack ./config/webpack
+COPY --from=src /src/config/shakapacker.yml ./config/shakapacker.yml
+COPY --from=src /src/postcss.config.js ./postcss.config.js
+COPY --from=src /src/tailwind.config.js ./tailwind.config.js
+COPY --from=src /src/tailwind.form.config.js ./tailwind.form.config.js
+COPY --from=src /src/tailwind.dynamic.config.js ./tailwind.dynamic.config.js
+COPY --from=src /src/tailwind.application.config.js ./tailwind.application.config.js
+COPY --from=src /src/app/javascript ./app/javascript
+COPY --from=src /src/app/views ./app/views
+RUN printf '%s\n' "gem 'shakapacker', '9.7.0'" > Gemfile && ./bin/shakapacker
+
+# --- 3) app build (upstream app stage) + Grade-A fixes + export tars ----------
+FROM ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67 AS build
+ENV RAILS_ENV=production
+ENV BUNDLE_WITHOUT="development:test"
+ENV OPENSSL_CONF=/etc/openssl_legacy.cnf
+WORKDIR /app
+# Alpine security updates FIRST, from the pinned base's own /etc/apk/repositories (its Alpine release branch, v3.24).
+# The offline build never runs apk: it overlays the system dirs captured below. Without this upgrade the overlay
+# carried the base image's packages as published, and the fixes Alpine shipped since never reached the image
+# (3.2.6-CE-alpine-r3, chain 518 verdict: Scout fixable libexpat < 2.9.0-r0, zlib < 1.3.2-r1; our scan: tiff,
+# pcre2, nghttp2; 3.3.1-CE-alpine-r1, Scout 2026-10-21: libx11 < 1.8.14-r0, libxrender < 0.9.13-r0, libcurl
+# < 8.23.0-r0; 3.3.3-CE-alpine-r3, our scan 2026-11-04..08: zlib < 1.4-r0 CVE-2026-4738 critical, libexpat < 2.10.0-r0
+# four highs). The loop fails the build if any of those is still below its fixed version. The same floors are checked
+# again in the offline Dockerfiles after the overlay, so a stale vendored runtime-rootfs fails there too.
+# musl 1.2.6-r3 is v3.24's fix for CVE-2026-107891 (aports 3.24-stable main/musl: pkgrel 3 adds CVE-2026-107891.patch,
+# the same patch, by sha512, as edge's pkgrel 6; v3.24's secdb lists it under 1.2.6-r3). Docker Scout applies edge's
+# 1.2.6-r6 to Alpine 3.24 and still counts it: strategies/docuseal.json vex says so, with this evidence.
+# jemalloc font-liberation font-carlito: upstream 3.3.8's own runtime packages (its Dockerfile adds them to the
+# app stage; MALLOC_CONF is set in the offline Dockerfiles, jemalloc is installed but not preloaded, as upstream).
+# 3.3.7 (2026-11-19): libpq:18.7-r0 (38 high, fixed 2026-11-13) and libssl3:3.5.9-r1 added to the floors; v3.24/main carries both
+# (APKINDEX read 2026-11-19). The gems 3.3.7's own Gemfile.lock moves (rails 8.1.4.1, rack 3.2.8, msgpack 1.8.7, nokogiri 1.19.7)
+# need no floor; the webpack stage's gem list below follows that lock.
+# Every package comes from the pinned base's own v3.24 repositories; nothing resolves from edge. curl/libcurl came from
+# edge/main from 2026-10-21 (CVE-2026-92392, fixed in 8.23.0-r0, which v3.24 did not have yet) until v3.24/main shipped
+# 8.23.0-r0 (built 2026-10-25, APKINDEX read 2026-11-08); libexpat the same way until v3.24 shipped 2.9.0-r0.
+# curl: NOT in upstream, but the pipeline's HTTP probes (health_probe / doc_probes / seed cases) and the image's
+# HEALTHCHECK run `curl` inside the container, so it must be present.
+# Ruby is the base image's own (ruby:4.0.10-alpine, built by Docker's official image from ruby-lang.org's
+# ruby-4.0.10.tar.xz, sha256 1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8), not an Alpine package;
+# it must be at least 4.0.10, the fix for CVE-2026-97229 (critical, CISA KEV) and GHSA-34m4-m9fh-gqp5, GHSA-7x2q-68qv-6p8x, GHSA-3p8q-wmhx-vm2w (critical, 2026-11-18).
+RUN apk upgrade --no-cache && \
+    apk add --no-cache libpq vips redis onnxruntime leptonica jemalloc font-liberation font-carlito curl && \
+    rm -f /usr/bin/onnx_test_runner /usr/bin/onnxruntime_test && \
+    for want in libexpat:2.10.0-r0 libpq:18.7-r0 libssl3:3.5.9-r1 zlib:1.4-r0 musl:1.2.6-r3 tiff:4.7.2-r0 pcre2:10.49-r0 nghttp2-libs:1.70.0-r0 libx11:1.8.14-r0 libxrender:0.9.13-r0 libcurl:8.23.0-r0 curl:8.23.0-r0; do \
+      p=${want%%:*}; v=${want#*:}; have=$(apk list --installed "$p" 2>/dev/null | sed -n "s/^$p-\([0-9][^ ]*\) .*/\1/p"); \
+      [ -z "$have" ] || apk version -t "$have" "$v" | grep -q '[>=]' || { echo "apk upgrade left $p $have < $v"; exit 1; }; \
+    done && \
+    ruby -e 'v = Gem::Version.new(RUBY_VERSION); abort("ruby #{v} < 4.0.10 (CVE-2026-97229, GHSA-34m4-m9fh-gqp5)") if v < Gem::Version.new("4.0.10"); puts "ruby #{v}"'
+RUN addgroup -g 2000 docuseal && adduser -u 2000 -G docuseal -s /bin/sh -D -h /home/docuseal docuseal
+RUN printf '.include = /etc/ssl/openssl.cnf\n\n[provider_sect]\ndefault = default_sect\nlegacy = legacy_sect\n\n[default_sect]\nactivate = 1\n\n[legacy_sect]\nactivate = 1\n' >> /etc/openssl_legacy.cnf
+COPY --from=src --chown=docuseal:docuseal /src/Gemfile /src/Gemfile.lock ./
+# sqlite3: upstream 3.3.8's Gemfile.lock locks 2.10.2 itself (3.3.7 locked 2.9.6; the 3.3.1 kit raised 2.9.5 for GHSA-mwm8-39rw-8826),
+# so the Gemfile is built as upstream wrote it; the check after the install fails the build if the bundle ever carries
+# an sqlite3 below 2.10.2 again. wordcraft (new in 3.3.3, group :ce): DocuSeal's DOCX-to-PDF FFI gem (MIT), whose
+# x86_64-linux-musl platform gem ships a prebuilt libwordcraft.so built from storytold/wordcraft (Apache-2.0 / MIT).
+RUN apk add --no-cache build-base git libpq-dev yaml-dev && bundle install && \
+    apk del --no-cache build-base git libpq-dev yaml-dev && rm -rf ~/.bundle /usr/local/bundle/cache && \
+    ruby -e "puts Dir['/usr/local/bundle/**/{spec,rdoc,resources/shared,resources/collation,resources/locales,resources/unicode_data/properties}'] + Dir['/usr/local/bundle/gems/*/{test,tests,examples,sample,misc,doc,docs}'] + Dir['/usr/local/bundle/gems/*/ext/**/*.{c,h,o,S}']" | xargs rm -rf && \
+    ln -sf /usr/lib/libonnxruntime.so.1 $(ruby -e "print Dir[Gem::Specification.find_by_name('onnxruntime').gem_dir + '/vendor/*.so'].first") && \
+    ruby -e 'v = Gem::Specification.find_by_name("sqlite3").version; abort("sqlite3 #{v} < 2.10.2") if v < Gem::Version.new("2.10.2"); puts "sqlite3 #{v}"'
+COPY --from=src --chown=docuseal:docuseal /src/bin ./bin
+COPY --from=src --chown=docuseal:docuseal /src/app ./app
+COPY --from=src --chown=docuseal:docuseal /src/config ./config
+COPY --from=src --chown=docuseal:docuseal /src/db/migrate ./db/migrate
+COPY --from=src --chown=docuseal:docuseal /src/log ./log
+COPY --from=src --chown=docuseal:docuseal /src/lib ./lib
+COPY --from=src --chown=docuseal:docuseal /src/public ./public
+COPY --from=src --chown=docuseal:docuseal /src/tmp ./tmp
+COPY --from=src --chown=docuseal:docuseal /src/LICENSE /src/LICENSE_ADDITIONAL_TERMS /src/README.md /src/Rakefile /src/config.ru ./
+# .version: upstream's release workflow writes the tag into it (.github/workflows/docker.yml: echo "$REF_NAME" > .version);
+# the committed file is empty, so the clone alone would show no version in the UI.
+RUN printf '%s\n' '3.3.8' > .version && cp .version public/version && chown docuseal:docuseal .version public/version
+COPY --from=download --chown=docuseal:docuseal /fonts/GoNotoKurrent-Regular.ttf /fonts/GoNotoKurrent-Bold.ttf /fonts/DancingScript-Regular.otf /fonts/OFL.txt /fonts/LICENSE /fonts/
+COPY --from=download /pdfium-linux/lib/libpdfium.so /usr/lib/libpdfium.so
+COPY --from=download /pdfium-linux/licenses/ /usr/lib/libpdfium-licenses/
+COPY --from=download --chown=docuseal:docuseal /model.onnx /app/tmp/model.onnx
+COPY --from=webpack /app/public/packs ./public/packs
+# fonts: 3.3.8's layout (GoNotoKurrent-Bold in its own noto/bold directory, as upstream's Dockerfile does).
+RUN mkdir -p /app/public/fonts && ln -s /fonts/DancingScript-Regular.otf /app/public/fonts/ && \
+    mkdir -p /usr/share/fonts/noto/bold && ln -s /fonts/GoNotoKurrent-Regular.ttf /usr/share/fonts/noto/ && \
+    ln -s /fonts/GoNotoKurrent-Bold.ttf /usr/share/fonts/noto/bold/ && fc-cache -f && \
+    bundle exec bootsnap precompile -j 1 --gemfile app/ lib/ && \
+    chown -R docuseal:docuseal /app/tmp/cache
+# --- Grade-A CVE fix: purge EVERY copy of Ruby's OWN json and net-imap ----------
+# The fixed json 3.1.0 / net-imap 0.6.8 are installed in /usr/local/bundle and win under `bundle exec`; the copies in
+# Ruby's gem dir are the base image's, whatever version its Ruby carries (4.0.5: default json 2.18.0, bundled net-imap
+# 0.6.2; 4.0.10: json 2.18.3, net-imap 0.6.4.1). Removed by name, not version (held docuseal chain 1190, 2026-11-22:
+# a purge of 2.18.0 only left 4.0.10's json 2.18.3, CVE-2026-33210 high). Dirs, extensions, default and regular
+# gemspecs, cached .gem; the build fails if any copy is left.
+RUN R=/usr/local/lib/ruby/gems/4.0.0; \
+    for s in $R/specifications/json-[0-9]*.gemspec $R/specifications/default/json-[0-9]*.gemspec \
+             $R/specifications/net-imap-[0-9]*.gemspec $R/specifications/default/net-imap-[0-9]*.gemspec; do \
+      [ -e "$s" ] || continue; v=$(basename "$s" .gemspec); \
+      rm -rf "$R/gems/$v" "$R"/extensions/*/*/"$v"; rm -f "$s" "$R/cache/$v.gem"; echo "purged Ruby's own $v"; \
+    done; \
+    left=$(find $R \( -name 'json-[0-9]*' -o -name 'net-imap-[0-9]*' \)); \
+    if [ -n "$left" ]; then echo "Ruby's own json/net-imap still installed: $left" >&2; exit 1; fi
+# --- non-root data/app prep, then TAR the built trees for offline reassembly ---
+# Offline-apk on Alpine hits a local-repo version-resolution quirk (icu-data-en/tzdata
+# pinned to versions the live repo no longer serves as fetchable-standalone), so instead
+# of vendoring an apk repo we vendor the RUNTIME SYSTEM DIRS from THIS build stage (which
+# apk-upgraded the base and apk-installed libpq/vips/redis/onnxruntime/leptonica/jemalloc/fonts/
+# fontconfig, and compiled the native gems). The offline build overlays them onto the identical pinned
+# base — no apk, version-consistent by construction. runtime-rootfs also carries /etc (the
+# docuseal user, openssl_legacy.cnf, apk db, fontconfig) + /usr/lib (libpdfium,
+# libonnxruntime) so the offline stage needs no adduser / no openssl COPY / no pdfium COPY.
+RUN mkdir -p /data/docuseal /app/log /app/tmp && chown -R docuseal:docuseal /data/docuseal /app && \
+    mkdir -p /export && \
+    tar czf /export/runtime-rootfs.tar.gz --exclude=usr/local -C / usr lib etc var sbin bin && \
+    tar czf /export/app.tar.gz -C / app && \
+    tar czf /export/bundle.tar.gz -C /usr/local bundle && \
+    tar czf /export/rubygems.tar.gz -C /usr/local/lib/ruby/gems 4.0.0 && \
+    tar czf /export/fonts.tar.gz -C / fonts && \
+    echo "vendored: $(du -sh /export | cut -f1)"
+
+# --- Export to a FROM scratch layer under /docuseal-src/ ----------------------
+# assemble_kit does `docker cp "$vc:/." vendored/` then `test -d vendored/docuseal-src`,
+# so EVERYTHING must live under /docuseal-src/ at the scratch root.
+FROM scratch AS export
+COPY --from=build /export/ /docuseal-src/

@@ -1,0 +1,11 @@
+libpq
+vips
+redis
+onnxruntime
+leptonica
+jemalloc
+font-liberation
+font-carlito
+ca-certificates
+curl
+tzdata
