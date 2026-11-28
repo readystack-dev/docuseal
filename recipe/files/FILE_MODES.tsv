@@ -1134,6 +1134,7 @@
 664	docs/source-acquisition/source/db/migrate/20261025120002_add_submitters_template_id_indexes.rb
 664	docs/source-acquisition/source/db/migrate/20261101120000_add_accounts_created_at_index.rb
 664	docs/source-acquisition/source/db/migrate/20261102120000_add_submission_events_account_event_type_created_at_index.rb
+664	docs/source-acquisition/source/db/migrate/20261120120000_add_templates_account_id_id_index.rb
 664	docs/source-acquisition/source/db/schema.rb
 664	docs/source-acquisition/source/docker-compose.yml
 775	docs/source-acquisition/source/docs

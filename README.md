@@ -6,18 +6,18 @@
 
 # DocuSeal: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/docuseal:3.3.8-CE-alpine-r1`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/docuseal:3.4.0-CE-alpine-r1`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [3.3.8-CE-alpine-r1](https://github.com/readystack-dev/docuseal/releases/tag/3.3.8-CE-alpine-r1)
-- Image: [`docker.io/readystack/docuseal:3.3.8-CE-alpine-r1`](https://hub.docker.com/r/readystack/docuseal/tags), manifest digest `sha256:1edba6d16f30502c2b2765c3dd4ecbb6a1b61445f4802025630cc3162efab0fc`
+- Release: [3.4.0-CE-alpine-r1](https://github.com/readystack-dev/docuseal/releases/tag/3.4.0-CE-alpine-r1)
+- Image: [`docker.io/readystack/docuseal:3.4.0-CE-alpine-r1`](https://hub.docker.com/r/readystack/docuseal/tags), manifest digest `sha256:3ba9d86b698e51b9ab4b54ff18e911529647654aa24ee89c445b1b2e919829ca`
 - Product page: https://readystack.dev/products/docuseal
 - Source and build recipe: https://readystack.dev/products/docuseal/recipe
-- Build trail: https://readystack.dev/products/docuseal/trail/3.3.8-CE-alpine-r1
+- Build trail: https://readystack.dev/products/docuseal/trail/3.4.0-CE-alpine-r1
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=docuseal
 
 ## The image
 
-Single container, Ruby on Rails (Puma) with embedded Redis+Sidekiq — NO sidecars. Default DB is embedded SQLite at /data/docuseal/db.sqlite3 (mount /data/docuseal to persist). Optional external Postgres/MySQL via DATABASE_URL (not used in the CE demo). HTTP on :3000.
+Single container, Ruby on Rails (Puma) with embedded Redis+Sidekiq — NO sidecars. Default DB is embedded SQLite at /data/docuseal/db.sqlite3 (mount /data/docuseal to persist). Optional external Postgres/MySQL via DATABASE_URL (not set in the default configuration). HTTP on :3000.
 
 ## Who uses DocuSeal and why
 
@@ -31,13 +31,13 @@ From the upstream project's own description: https://github.com/docusealco/docus
 
 ## This release
 
-- Docker Scout policy grade at release: **B** (72%), graded 2026-11-23 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **B** (72%), graded 2026-11-28 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - 1 fixable critical/high vulnerability (1 high) in 1 package, e.g. musl 1.2.6-r3 (fixed in 1.2.6-r6).
   - Docker Scout counts 44 packages with copyleft licences (AGPL, GPL, LGPL, MPL), 41 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component). AGPL: hexapdf, redis.
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`docuseal`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-23; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-11-28; the rebuilt image digest is the published one.
 - Base: Alpine Linux.
 
 The current grade, measured again every day, is on https://readystack.dev/products/docuseal.
@@ -46,7 +46,7 @@ DocuSeal is distributed under its upstream licence (AGPL-3.0-only); the kit cont
 
 ## Download
 
-From the [3.3.8-CE-alpine-r1 release](https://github.com/readystack-dev/docuseal/releases/tag/3.3.8-CE-alpine-r1): `ReadyStack-docuseal-3.3.8-CE-alpine-r1.tar.gz` (353.3 MB), SHA-256 `210d9c0efb3c50374031336c46d6201f3cef02357b7d553ffc8cec89ab4aba11`.
+From the [3.4.0-CE-alpine-r1 release](https://github.com/readystack-dev/docuseal/releases/tag/3.4.0-CE-alpine-r1): `ReadyStack-docuseal-3.4.0-CE-alpine-r1.tar.gz` (353.3 MB), SHA-256 `1f6baad1d977b0d7de81c946e69e11634707eaa556d4b9a6ab60743484873b62`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -58,18 +58,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-docuseal-3.3.8-CE-alpine-r1.rebuild.json.sigstore ReadyStack-docuseal-3.3.8-CE-alpine-r1.rebuild.json
+  --bundle ReadyStack-docuseal-3.4.0-CE-alpine-r1.rebuild.json.sigstore ReadyStack-docuseal-3.4.0-CE-alpine-r1.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-docuseal-3.3.8-CE-alpine-r1.tar.gz
-cd 3.3.8-CE-alpine-r1
+tar -xpzf ReadyStack-docuseal-3.4.0-CE-alpine-r1.tar.gz
+cd 3.4.0-CE-alpine-r1
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-docuseal-3.3.8-CE-alpine-r1.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-docuseal-3.4.0-CE-alpine-r1.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

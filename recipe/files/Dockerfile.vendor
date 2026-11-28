@@ -1,10 +1,10 @@
 # =====================================================================
-# VENDOR STAGE (online) — reproduces the upstream DocuSeal 3.3.8 build
-# (docusealco/docuseal @ 3.3.8, AGPL-3.0), applies the Grade-A fixes
+# VENDOR STAGE (online) — reproduces the upstream DocuSeal 3.4.0 build
+# (docusealco/docuseal @ 3.4.0, AGPL-3.0), applies the Grade-A fixes
 # (Alpine v3.24 security updates with fail-closed floors, purge of Ruby's
 # vulnerable default gems, non-root prep), then EXPORTS the built app tree + gem trees + system
 # blobs + the apk runtime closure so the offline build needs ZERO network.
-# ALPINE/musl stays REQUIRED: 3.3.8's lib/pdfium.rb (only rubocop comments changed since 3.3.1) attaches 9 functions that
+# ALPINE/musl stays REQUIRED: 3.4.0's lib/pdfium.rb (only rubocop comments changed since 3.3.1) attaches 9 functions that
 # exist only in DocuSeal's own patched PDFium, published for musl only (an
 # ubuntu:24.04 build was measured 2026-10-10: it built and died at boot with
 # FFI::NotFoundError 'FPDF_HasOnlyDSSChanges'; strategies/docuseal.json _base_note).
@@ -44,12 +44,12 @@ RUN apk --no-cache add wget unzip && \
     esac | sha256sum -c - && \
     mkdir -p /pdfium-linux && unzip -q pdfium-linux.zip -d /pdfium-linux
 
-# --- source: pinned clone of docuseal 3.3.8 (self-contained, like opensearch) -
+# --- source: pinned clone of docuseal 3.4.0 (self-contained, like opensearch) -
 # alpine/git 2.54.0 by its index digest (Docker Hub's registry, read 2026-11-02): only a git client for the clone below;
 # the tag and the commit check below pin the source, the digest pins the client that fetched it.
 FROM alpine/git:2.54.0@sha256:ac6c828f15d82775d204d3d75112e1d34af8945da80ccf922713c9891ba68e7a AS src
-RUN git clone --depth 1 --branch 3.3.8 https://github.com/docusealco/docuseal /src && \
-    test "$(git -C /src rev-parse HEAD)" = a628dd30daafde9f2e7b9ef161a3a9b7c6f4d9fc && \
+RUN git clone --depth 1 --branch 3.4.0 https://github.com/docusealco/docuseal /src && \
+    test "$(git -C /src rev-parse HEAD)" = 15b6e77ef8ef63442382acea9b8f238998dad777 && \
     rm -rf /src/.git
 
 # --- 2) webpack: Vue/Tailwind assets via yarn + shakapacker (upstream) --------
@@ -59,10 +59,10 @@ ENV NODE_ENV=production
 WORKDIR /app
 # shakapacker runs the webpack build. Upstream's Dockerfile installs it with `gem install shakapacker`, no version, and so
 # did this kit until 2026-11-02: rubygems.org's newest (10.3.2 since 2026-08-29) and the newest of each gem it needs. Now:
-# shakapacker 9.7.0, the version upstream 3.3.8's Gemfile.lock records (the npm package beside it is 9.5.0), and the 45
+# shakapacker 9.7.0, the version upstream 3.4.0's Gemfile.lock records (the npm package beside it is 9.5.0), and the 45
 # gems it needs at the versions that Gemfile.lock records (strategies/docuseal.json source.vendor_closures webpack-gems).
 # Each .gem is fetched by exact version and platform and checked against the sha256 rubygems.org lists for it (read
-# 2026-11-02), then installed from the local files only.
+# 2026-11-02; rack 3.2.9, which 3.4.0's lock moves from 3.2.8, read 2026-11-25), then installed from the local files only.
 RUN apk add --no-cache nodejs yarn git build-base && \
     mkdir -p /tmp/gems && cd /tmp/gems && \
     gem fetch actionpack -v 8.1.4.1 --platform ruby && \
@@ -89,7 +89,7 @@ RUN apk add --no-cache nodejs yarn git build-base && \
     gem fetch prettyprint -v 0.2.1 --platform ruby && \
     gem fetch prism -v 1.9.0 --platform ruby && \
     gem fetch racc -v 1.8.1 --platform ruby && \
-    gem fetch rack -v 3.2.8 --platform ruby && \
+    gem fetch rack -v 3.2.9 --platform ruby && \
     gem fetch rack-proxy -v 0.7.7 --platform ruby && \
     gem fetch rack-session -v 2.1.2 --platform ruby && \
     gem fetch rack-test -v 2.3.0 --platform ruby && \
@@ -142,7 +142,7 @@ RUN apk add --no-cache nodejs yarn git build-base && \
       "d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4  prettyprint-0.2.1.gem" \
       "7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85  prism-1.9.0.gem" \
       "4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f  racc-1.8.1.gem" \
-      "1fecc85e463ebc7a2a945fff829ffcd549babeb1556384796fad946c28dc4ec7  rack-3.2.8.gem" \
+      "8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc  rack-3.2.9.gem" \
       "446a4b57001022145d5c3ba73b775f66a2260eaf7420c6907483141900395c8a  rack-proxy-0.7.7.gem" \
       "595434f8c0c3473ae7d7ac56ecda6cc6dfd9d37c0b2b5255330aa1576967ffe8  rack-session-2.1.2.gem" \
       "b118d177cc002c572fc1b6fd8d19c9ed5881a36e8d6f689f9e618f9f861241e8  rack-test-2.3.0.gem" \
@@ -198,11 +198,12 @@ WORKDIR /app
 # musl 1.2.6-r3 is v3.24's fix for CVE-2026-107891 (aports 3.24-stable main/musl: pkgrel 3 adds CVE-2026-107891.patch,
 # the same patch, by sha512, as edge's pkgrel 6; v3.24's secdb lists it under 1.2.6-r3). Docker Scout applies edge's
 # 1.2.6-r6 to Alpine 3.24 and still counts it: strategies/docuseal.json vex says so, with this evidence.
-# jemalloc font-liberation font-carlito: upstream 3.3.8's own runtime packages (its Dockerfile adds them to the
+# jemalloc font-liberation font-carlito: upstream 3.4.0's own runtime packages (its Dockerfile adds them to the
 # app stage; MALLOC_CONF is set in the offline Dockerfiles, jemalloc is installed but not preloaded, as upstream).
 # 3.3.7 (2026-11-19): libpq:18.7-r0 (38 high, fixed 2026-11-13) and libssl3:3.5.9-r1 added to the floors; v3.24/main carries both
 # (APKINDEX read 2026-11-19). The gems 3.3.7's own Gemfile.lock moves (rails 8.1.4.1, rack 3.2.8, msgpack 1.8.7, nokogiri 1.19.7)
-# need no floor; the webpack stage's gem list below follows that lock.
+# need no floor; the webpack stage's gem list below follows that lock. 3.4.0 (2026-11-25): its Gemfile.lock moves rack
+# 3.2.8 -> 3.2.9 (GHSA-58mf-c3jj-277p high, four lower; rack's CHANGELOG), which bundle install takes from the lock; no floor.
 # Every package comes from the pinned base's own v3.24 repositories; nothing resolves from edge. curl/libcurl came from
 # edge/main from 2026-10-21 (CVE-2026-92392, fixed in 8.23.0-r0, which v3.24 did not have yet) until v3.24/main shipped
 # 8.23.0-r0 (built 2026-10-25, APKINDEX read 2026-11-08); libexpat the same way until v3.24 shipped 2.9.0-r0.
@@ -214,7 +215,7 @@ WORKDIR /app
 RUN apk upgrade --no-cache && \
     apk add --no-cache libpq vips redis onnxruntime leptonica jemalloc font-liberation font-carlito curl && \
     rm -f /usr/bin/onnx_test_runner /usr/bin/onnxruntime_test && \
-    for want in libexpat:2.10.0-r0 libpq:18.7-r0 libssl3:3.5.9-r1 zlib:1.4-r0 musl:1.2.6-r3 tiff:4.7.2-r0 pcre2:10.49-r0 nghttp2-libs:1.70.0-r0 libx11:1.8.14-r0 libxrender:0.9.13-r0 libcurl:8.23.0-r0 curl:8.23.0-r0; do \
+    for want in libexpat:2.10.0-r0 libpq:18.7-r0 libssl3:3.5.9-r1 zlib:1.4-r0 musl:1.2.6-r3 tiff:4.7.2-r0 pcre2:10.49-r0 nghttp2-libs:1.70.0-r0 libx11:1.8.14-r0 libxrender:0.9.13-r0 libcurl:8.23.0-r0 curl:8.23.0-r0 libxml2:2.13.9-r5; do \
       p=${want%%:*}; v=${want#*:}; have=$(apk list --installed "$p" 2>/dev/null | sed -n "s/^$p-\([0-9][^ ]*\) .*/\1/p"); \
       [ -z "$have" ] || apk version -t "$have" "$v" | grep -q '[>=]' || { echo "apk upgrade left $p $have < $v"; exit 1; }; \
     done && \
@@ -222,7 +223,7 @@ RUN apk upgrade --no-cache && \
 RUN addgroup -g 2000 docuseal && adduser -u 2000 -G docuseal -s /bin/sh -D -h /home/docuseal docuseal
 RUN printf '.include = /etc/ssl/openssl.cnf\n\n[provider_sect]\ndefault = default_sect\nlegacy = legacy_sect\n\n[default_sect]\nactivate = 1\n\n[legacy_sect]\nactivate = 1\n' >> /etc/openssl_legacy.cnf
 COPY --from=src --chown=docuseal:docuseal /src/Gemfile /src/Gemfile.lock ./
-# sqlite3: upstream 3.3.8's Gemfile.lock locks 2.10.2 itself (3.3.7 locked 2.9.6; the 3.3.1 kit raised 2.9.5 for GHSA-mwm8-39rw-8826),
+# sqlite3: upstream 3.4.0's Gemfile.lock locks 2.10.2 itself (as 3.3.8's did; 3.3.7 locked 2.9.6; the 3.3.1 kit raised 2.9.5 for GHSA-mwm8-39rw-8826),
 # so the Gemfile is built as upstream wrote it; the check after the install fails the build if the bundle ever carries
 # an sqlite3 below 2.10.2 again. wordcraft (new in 3.3.3, group :ce): DocuSeal's DOCX-to-PDF FFI gem (MIT), whose
 # x86_64-linux-musl platform gem ships a prebuilt libwordcraft.so built from storytold/wordcraft (Apache-2.0 / MIT).
@@ -242,13 +243,13 @@ COPY --from=src --chown=docuseal:docuseal /src/tmp ./tmp
 COPY --from=src --chown=docuseal:docuseal /src/LICENSE /src/LICENSE_ADDITIONAL_TERMS /src/README.md /src/Rakefile /src/config.ru ./
 # .version: upstream's release workflow writes the tag into it (.github/workflows/docker.yml: echo "$REF_NAME" > .version);
 # the committed file is empty, so the clone alone would show no version in the UI.
-RUN printf '%s\n' '3.3.8' > .version && cp .version public/version && chown docuseal:docuseal .version public/version
+RUN printf '%s\n' '3.4.0' > .version && cp .version public/version && chown docuseal:docuseal .version public/version
 COPY --from=download --chown=docuseal:docuseal /fonts/GoNotoKurrent-Regular.ttf /fonts/GoNotoKurrent-Bold.ttf /fonts/DancingScript-Regular.otf /fonts/OFL.txt /fonts/LICENSE /fonts/
 COPY --from=download /pdfium-linux/lib/libpdfium.so /usr/lib/libpdfium.so
 COPY --from=download /pdfium-linux/licenses/ /usr/lib/libpdfium-licenses/
 COPY --from=download --chown=docuseal:docuseal /model.onnx /app/tmp/model.onnx
 COPY --from=webpack /app/public/packs ./public/packs
-# fonts: 3.3.8's layout (GoNotoKurrent-Bold in its own noto/bold directory, as upstream's Dockerfile does).
+# fonts: 3.4.0's layout (GoNotoKurrent-Bold in its own noto/bold directory, as upstream's Dockerfile does).
 RUN mkdir -p /app/public/fonts && ln -s /fonts/DancingScript-Regular.otf /app/public/fonts/ && \
     mkdir -p /usr/share/fonts/noto/bold && ln -s /fonts/GoNotoKurrent-Regular.ttf /usr/share/fonts/noto/ && \
     ln -s /fonts/GoNotoKurrent-Bold.ttf /usr/share/fonts/noto/bold/ && fc-cache -f && \

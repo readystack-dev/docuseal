@@ -1,26 +1,26 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "docuseal",
-  "image": "readystack/docuseal:3.3.8-CE-alpine-r1",
+  "image": "readystack/docuseal:3.4.0-CE-alpine-r1",
   "build_method": "source-rebuild-ruby",
   "source": {
     "repo": "https://github.com/docusealco/docuseal",
-    "ref": "3.3.8",
+    "ref": "3.4.0",
     "_source_note": "AGPL-3.0 Rails app. Cloned by acquire for LICENSE + CE-audit provenance AND as the build source (the hand-kit vendors gems+node+assets from this tree). Ruby 4.0.10 (Gemfile pin), Vue3+Shakapacker frontend.",
-    "source_date_epoch": 1795311451,
-    "source_date_epoch_provenance": "the time release 3.3.8-CE-alpine-r1 was cut (2026-11-22T01:37:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a628dd30daaf, dated 2026-11-19T10:02:46Z (source.commit_epoch).",
-    "commit": "a628dd30daafde9f2e7b9ef161a3a9b7c6f4d9fc",
+    "source_date_epoch": 1795577351,
+    "source_date_epoch_provenance": "the time release 3.4.0-CE-alpine-r1 was cut (2026-11-25T03:29:11Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 15b6e77ef8ef, dated 2026-11-23T11:24:33Z (source.commit_epoch).",
+    "commit": "15b6e77ef8ef63442382acea9b8f238998dad777",
     "vendor_closures": [
       {
         "name": "webpack-gems",
         "dest": "/tmp/gems",
         "publisher": "rubygems.org (https://rubygems.org)",
-        "resolved_by": "upstream DocuSeal 3.3.8's Gemfile.lock (commit a628dd30), read 2026-11-19",
+        "resolved_by": "upstream DocuSeal 3.4.0's Gemfile.lock (commit 15b6e77e), read 2026-11-25",
         "how": "The vendor stage fetches each gem by its exact version and platform with `gem fetch` (46 files on a build host: nokogiri only for its own CPU), checks them against the sha256 rubygems.org lists for each in one `sha256sum -c`, checks /tmp/gems holds 46 .gem files, and installs them from those local files only (`gem install --local --ignore-dependencies`).",
         "requested": [
           "shakapacker"
         ],
-        "_note": "The gems the vendor stage's webpack build runs (Dockerfile.vendor, the webpack stage): shakapacker and every gem it needs, at the versions upstream 3.3.7's Gemfile.lock records for them (its shakapacker entry and their dependencies, 46 gems; nokogiri once per CPU, the kit fetches the one for the build host). None of them ships: the stage's only output is public/packs. Until 2026-11-02 the stage ran upstream's `gem install shakapacker`, which took rubygems.org's newest shakapacker (10.3.2 since 2026-08-29) and the newest of each gem it needs.",
+        "_note": "The gems the vendor stage's webpack build runs (Dockerfile.vendor, the webpack stage): shakapacker and every gem it needs, at the versions upstream 3.4.0's Gemfile.lock records for them (its shakapacker entry and their dependencies, 46 gems; nokogiri once per CPU, the kit fetches the one for the build host). None of them ships: the stage's only output is public/packs. Until 2026-11-02 the stage ran upstream's `gem install shakapacker`, which took rubygems.org's newest shakapacker (10.3.2 since 2026-08-29) and the newest of each gem it needs.",
         "items": [
           {
             "name": "actionpack",
@@ -206,10 +206,10 @@
           },
           {
             "name": "rack",
-            "version": "3.2.8",
-            "file": "rack-3.2.8.gem",
-            "url": "https://rubygems.org/downloads/rack-3.2.8.gem",
-            "sha256": "1fecc85e463ebc7a2a945fff829ffcd549babeb1556384796fad946c28dc4ec7"
+            "version": "3.2.9",
+            "file": "rack-3.2.9.gem",
+            "url": "https://rubygems.org/downloads/rack-3.2.9.gem",
+            "sha256": "8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc"
           },
           {
             "name": "rack-proxy",
@@ -354,7 +354,7 @@
         ]
       }
     ],
-    "commit_epoch": 1795082566,
+    "commit_epoch": 1795433073,
     "source_date_epoch_basis": "release-cut"
   },
   "binaries_from_source": null,

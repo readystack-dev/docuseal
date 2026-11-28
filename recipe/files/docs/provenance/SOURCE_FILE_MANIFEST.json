@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.source_file_manifest.v1",
   "slug": "docuseal",
-  "file_count": 1142,
+  "file_count": 1143,
   "files": [
     ".annotaterb.yml",
     ".dockerignore",
@@ -936,6 +936,7 @@
     "db/migrate/20261025120002_add_submitters_template_id_indexes.rb",
     "db/migrate/20261101120000_add_accounts_created_at_index.rb",
     "db/migrate/20261102120000_add_submission_events_account_event_type_created_at_index.rb",
+    "db/migrate/20261120120000_add_templates_account_id_id_index.rb",
     "db/schema.rb",
     "docker-compose.yml",
     "docs/api/csharp.md",

@@ -2,8 +2,8 @@
   "schema": "kitforge.source_tree_hash.v1",
   "slug": "docuseal",
   "repo": "https://github.com/docusealco/docuseal",
-  "ref": "3.3.8",
-  "commit": "a628dd30daafde9f2e7b9ef161a3a9b7c6f4d9fc",
-  "tree_listing_sha256": "5c4cbfec124071809d16abd6eb75c35e936ed204f0a15523e3b1da168e2f4f5f",
-  "file_count": 1142
+  "ref": "3.4.0",
+  "commit": "15b6e77ef8ef63442382acea9b8f238998dad777",
+  "tree_listing_sha256": "ca679c90eeceb5af9dcd4f11d0a371ed28d13405758570d65f8bbfeb6a00f66f",
+  "file_count": 1143
 }

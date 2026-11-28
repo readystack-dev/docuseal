@@ -1,6 +1,6 @@
 {
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1190,
+  "chain_id": 1254,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -27,13 +27,13 @@
   "schema": "kitforge.toolchain_lock.v1",
   "slug": "docuseal",
   "source": {
-    "commit": "a628dd30daafde9f2e7b9ef161a3a9b7c6f4d9fc",
-    "commit_epoch": 1795082566,
-    "ref": "3.3.8",
+    "commit": "15b6e77ef8ef63442382acea9b8f238998dad777",
+    "commit_epoch": 1795433073,
+    "ref": "3.4.0",
     "repo": "https://github.com/docusealco/docuseal",
-    "source_date_epoch": 1795311451,
+    "source_date_epoch": 1795577351,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.3.8-CE-alpine-r1 was cut (2026-11-22T01:37:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a628dd30daaf, dated 2026-11-19T10:02:46Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 3.4.0-CE-alpine-r1 was cut (2026-11-25T03:29:11Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 15b6e77ef8ef, dated 2026-11-23T11:24:33Z (source.commit_epoch).",
     "vendor_closures": [
       {
         "dest": "/tmp/gems",
@@ -222,11 +222,11 @@
             "version": "1.8.1"
           },
           {
-            "file": "rack-3.2.8.gem",
+            "file": "rack-3.2.9.gem",
             "name": "rack",
-            "sha256": "1fecc85e463ebc7a2a945fff829ffcd549babeb1556384796fad946c28dc4ec7",
-            "url": "https://rubygems.org/downloads/rack-3.2.8.gem",
-            "version": "3.2.8"
+            "sha256": "8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc",
+            "url": "https://rubygems.org/downloads/rack-3.2.9.gem",
+            "version": "3.2.9"
           },
           {
             "file": "rack-proxy-0.7.7.gem",
@@ -374,9 +374,9 @@
         "requested": [
           "shakapacker"
         ],
-        "resolved_by": "upstream DocuSeal 3.3.8's Gemfile.lock (commit a628dd30), read 2026-11-19"
+        "resolved_by": "upstream DocuSeal 3.4.0's Gemfile.lock (commit 15b6e77e), read 2026-11-25"
       }
     ]
   },
-  "version": "3.3.8"
+  "version": "3.4.0"
 }
