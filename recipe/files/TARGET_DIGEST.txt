@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:3ba9d86b698e51b9ab4b54ff18e911529647654aa24ee89c445b1b2e919829ca
-config_digest=sha256:b17a6eb3f9530fb6e8610c0ebbb724967fe1d95e501db85f9cc860c8de215aea
-tag=readystack/docuseal:3.4.0-CE-alpine-r1
+image_manifest_digest=sha256:414b591a2ced19df14105efa4af7bdca2d431052c1b4b969bbe5242a9383b826
+config_digest=sha256:dcef6a3e7c4589753ccab18a4efc23dee05e497eed9778931cb091cd6c0d9235
+tag=readystack/docuseal:3.4.0-CE-alpine-r2
 probe_port=3000
 probe_path=/up
 probe_timeout=180

@@ -1,14 +1,14 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "docuseal",
-  "image": "readystack/docuseal:3.4.0-CE-alpine-r1",
+  "image": "readystack/docuseal:3.4.0-CE-alpine-r2",
   "build_method": "source-rebuild-ruby",
   "source": {
     "repo": "https://github.com/docusealco/docuseal",
     "ref": "3.4.0",
     "_source_note": "AGPL-3.0 Rails app. Cloned by acquire for LICENSE + CE-audit provenance AND as the build source (the hand-kit vendors gems+node+assets from this tree). Ruby 4.0.10 (Gemfile pin), Vue3+Shakapacker frontend.",
-    "source_date_epoch": 1795577351,
-    "source_date_epoch_provenance": "the time release 3.4.0-CE-alpine-r1 was cut (2026-11-25T03:29:11Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 15b6e77ef8ef, dated 2026-11-23T11:24:33Z (source.commit_epoch).",
+    "source_date_epoch": 1796119122,
+    "source_date_epoch_provenance": "the time release 3.4.0-CE-alpine-r2 was cut (2026-12-01T09:58:42Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 15b6e77ef8ef, dated 2026-11-23T11:24:33Z (source.commit_epoch).",
     "commit": "15b6e77ef8ef63442382acea9b8f238998dad777",
     "vendor_closures": [
       {

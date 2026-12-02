@@ -18,7 +18,7 @@
 # Dockerfile and Dockerfile.offline are copies of Dockerfile.offline.pinned.
 # =====================================================================
 FROM ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67
-ARG SOURCE_DATE_EPOCH=1795577351
+ARG SOURCE_DATE_EPOCH=1796119122
 ENV RAILS_ENV=production \
     BUNDLE_WITHOUT="development:test" \
     OPENSSL_CONF=/etc/openssl_legacy.cnf \
@@ -67,7 +67,7 @@ RUN : "${SOURCE_DATE_EPOCH:?}" && \
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="DocuSeal"
 LABEL org.opencontainers.image.description="DocuSeal document signing on Alpine (upstream's base): non-root Puma with embedded Sidekiq and Redis, SQLite by default"
-LABEL org.opencontainers.image.version="3.4.0-CE-alpine-r1"
+LABEL org.opencontainers.image.version="3.4.0-CE-alpine-r2"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/docuseal"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"

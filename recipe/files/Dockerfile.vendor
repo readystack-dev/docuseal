@@ -227,11 +227,22 @@ COPY --from=src --chown=docuseal:docuseal /src/Gemfile /src/Gemfile.lock ./
 # so the Gemfile is built as upstream wrote it; the check after the install fails the build if the bundle ever carries
 # an sqlite3 below 2.10.2 again. wordcraft (new in 3.3.3, group :ce): DocuSeal's DOCX-to-PDF FFI gem (MIT), whose
 # x86_64-linux-musl platform gem ships a prebuilt libwordcraft.so built from storytold/wordcraft (Apache-2.0 / MIT).
-RUN apk add --no-cache build-base git libpq-dev yaml-dev && bundle install && \
+# websocket-driver (actioncable's): upstream 3.4.0's and 3.4.1's Gemfile.lock lock 0.8.2; CVE-2026-140011 and
+# CVE-2026-140016 (critical/high, OSV 2026-12-01; Docker Scout does not count them yet) are fixed in 0.9.0. The lock is
+# raised for that gem alone (--conservative --strict: only it and the websocket-extensions it requires move; measured on
+# 3.4.0's lock 2026-12-01: 0.8.2 -> 0.9.1, websocket-extensions 0.1.5 -> 0.3.0) before the install, so the bundle and
+# the app's Gemfile.lock (exported in app.tar.gz) agree; `bundle lock` rewrites BUNDLED WITH to the image's bundler, so
+# upstream's line is put back and the install runs as before. The check after the install fails the build below 0.9.0.
+RUN apk add --no-cache build-base git libpq-dev yaml-dev && \
+    b=$(sed -n '/^BUNDLED WITH/{n;p;}' Gemfile.lock) && \
+    bundle lock --update websocket-driver --conservative --strict --minor && \
+    sed -i "/^BUNDLED WITH/{n;s/.*/$b/;}" Gemfile.lock && \
+    grep -E '^    websocket-driver \(' Gemfile.lock && bundle install && \
     apk del --no-cache build-base git libpq-dev yaml-dev && rm -rf ~/.bundle /usr/local/bundle/cache && \
     ruby -e "puts Dir['/usr/local/bundle/**/{spec,rdoc,resources/shared,resources/collation,resources/locales,resources/unicode_data/properties}'] + Dir['/usr/local/bundle/gems/*/{test,tests,examples,sample,misc,doc,docs}'] + Dir['/usr/local/bundle/gems/*/ext/**/*.{c,h,o,S}']" | xargs rm -rf && \
     ln -sf /usr/lib/libonnxruntime.so.1 $(ruby -e "print Dir[Gem::Specification.find_by_name('onnxruntime').gem_dir + '/vendor/*.so'].first") && \
-    ruby -e 'v = Gem::Specification.find_by_name("sqlite3").version; abort("sqlite3 #{v} < 2.10.2") if v < Gem::Version.new("2.10.2"); puts "sqlite3 #{v}"'
+    ruby -e 'v = Gem::Specification.find_by_name("sqlite3").version; abort("sqlite3 #{v} < 2.10.2") if v < Gem::Version.new("2.10.2"); puts "sqlite3 #{v}"' && \
+    ruby -e 'v = Gem::Specification.find_by_name("websocket-driver").version; abort("websocket-driver #{v} < 0.9.0 (CVE-2026-140011, CVE-2026-140016)") if v < Gem::Version.new("0.9.0"); puts "websocket-driver #{v}"'
 COPY --from=src --chown=docuseal:docuseal /src/bin ./bin
 COPY --from=src --chown=docuseal:docuseal /src/app ./app
 COPY --from=src --chown=docuseal:docuseal /src/config ./config

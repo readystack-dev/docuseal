@@ -30,6 +30,7 @@ docs/admin-guide/ADMIN_HANDBOOK.md.command-transcripts.json
 docs/admin-guide/api-map.json
 docs/api-guide/API_INTEGRATION_GUIDE.md
 docs/build/ISA_LEVELS.json
+docs/build/assemble_vendor.log
 docs/db-handbook/DB_HANDBOOK.md
 docs/db-handbook/DB_HANDBOOK.md.command-transcripts.json
 docs/db-handbook/dependency-tree.json
