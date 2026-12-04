@@ -1,6 +1,6 @@
 {
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1321,
+  "chain_id": 1420,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -27,13 +27,13 @@
   "schema": "kitforge.toolchain_lock.v1",
   "slug": "docuseal",
   "source": {
-    "commit": "15b6e77ef8ef63442382acea9b8f238998dad777",
-    "commit_epoch": 1795433073,
-    "ref": "3.4.0",
+    "commit": "50e7ff77b78971eca82ba9a11a44288bfea9e021",
+    "commit_epoch": 1796042463,
+    "ref": "3.4.1",
     "repo": "https://github.com/docusealco/docuseal",
-    "source_date_epoch": 1796119122,
+    "source_date_epoch": 1796329616,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.4.0-CE-alpine-r2 was cut (2026-12-01T09:58:42Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 15b6e77ef8ef, dated 2026-11-23T11:24:33Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 3.4.1-CE-alpine-r1 was cut (2026-12-03T20:26:56Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 50e7ff77b789, dated 2026-11-30T12:41:03Z (source.commit_epoch).",
     "vendor_closures": [
       {
         "dest": "/tmp/gems",
@@ -374,9 +374,9 @@
         "requested": [
           "shakapacker"
         ],
-        "resolved_by": "upstream DocuSeal 3.4.0's Gemfile.lock (commit 15b6e77e), read 2026-11-25"
+        "resolved_by": "upstream DocuSeal 3.4.1's Gemfile.lock (commit 50e7ff77), read 2026-12-03: byte for byte the lock the set was resolved from on 2026-11-25 (git blob 7284e237)"
       }
     ]
   },
-  "version": "3.4.0"
+  "version": "3.4.1"
 }

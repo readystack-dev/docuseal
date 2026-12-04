@@ -1,26 +1,26 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "docuseal",
-  "image": "readystack/docuseal:3.4.0-CE-alpine-r2",
+  "image": "readystack/docuseal:3.4.1-CE-alpine-r1",
   "build_method": "source-rebuild-ruby",
   "source": {
     "repo": "https://github.com/docusealco/docuseal",
-    "ref": "3.4.0",
+    "ref": "3.4.1",
     "_source_note": "AGPL-3.0 Rails app. Cloned by acquire for LICENSE + CE-audit provenance AND as the build source (the hand-kit vendors gems+node+assets from this tree). Ruby 4.0.10 (Gemfile pin), Vue3+Shakapacker frontend.",
-    "source_date_epoch": 1796119122,
-    "source_date_epoch_provenance": "the time release 3.4.0-CE-alpine-r2 was cut (2026-12-01T09:58:42Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 15b6e77ef8ef, dated 2026-11-23T11:24:33Z (source.commit_epoch).",
-    "commit": "15b6e77ef8ef63442382acea9b8f238998dad777",
+    "source_date_epoch": 1796329616,
+    "source_date_epoch_provenance": "the time release 3.4.1-CE-alpine-r1 was cut (2026-12-03T20:26:56Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 50e7ff77b789, dated 2026-11-30T12:41:03Z (source.commit_epoch).",
+    "commit": "50e7ff77b78971eca82ba9a11a44288bfea9e021",
     "vendor_closures": [
       {
         "name": "webpack-gems",
         "dest": "/tmp/gems",
         "publisher": "rubygems.org (https://rubygems.org)",
-        "resolved_by": "upstream DocuSeal 3.4.0's Gemfile.lock (commit 15b6e77e), read 2026-11-25",
+        "resolved_by": "upstream DocuSeal 3.4.1's Gemfile.lock (commit 50e7ff77), read 2026-12-03: byte for byte the lock the set was resolved from on 2026-11-25 (git blob 7284e237)",
         "how": "The vendor stage fetches each gem by its exact version and platform with `gem fetch` (46 files on a build host: nokogiri only for its own CPU), checks them against the sha256 rubygems.org lists for each in one `sha256sum -c`, checks /tmp/gems holds 46 .gem files, and installs them from those local files only (`gem install --local --ignore-dependencies`).",
         "requested": [
           "shakapacker"
         ],
-        "_note": "The gems the vendor stage's webpack build runs (Dockerfile.vendor, the webpack stage): shakapacker and every gem it needs, at the versions upstream 3.4.0's Gemfile.lock records for them (its shakapacker entry and their dependencies, 46 gems; nokogiri once per CPU, the kit fetches the one for the build host). None of them ships: the stage's only output is public/packs. Until 2026-11-02 the stage ran upstream's `gem install shakapacker`, which took rubygems.org's newest shakapacker (10.3.2 since 2026-08-29) and the newest of each gem it needs.",
+        "_note": "The gems the vendor stage's webpack build runs (Dockerfile.vendor, the webpack stage): shakapacker and every gem it needs, at the versions upstream 3.4.1's Gemfile.lock records for them (its shakapacker entry and their dependencies, 46 gems; nokogiri once per CPU, the kit fetches the one for the build host). None of them ships: the stage's only output is public/packs. Until 2026-11-02 the stage ran upstream's `gem install shakapacker`, which took rubygems.org's newest shakapacker (10.3.2 since 2026-08-29) and the newest of each gem it needs.",
         "items": [
           {
             "name": "actionpack",
@@ -354,7 +354,7 @@
         ]
       }
     ],
-    "commit_epoch": 1795433073,
+    "commit_epoch": 1796042463,
     "source_date_epoch_basis": "release-cut"
   },
   "binaries_from_source": null,

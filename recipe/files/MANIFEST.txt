@@ -30,7 +30,6 @@ docs/admin-guide/ADMIN_HANDBOOK.md.command-transcripts.json
 docs/admin-guide/api-map.json
 docs/api-guide/API_INTEGRATION_GUIDE.md
 docs/build/ISA_LEVELS.json
-docs/build/assemble_vendor.log
 docs/db-handbook/DB_HANDBOOK.md
 docs/db-handbook/DB_HANDBOOK.md.command-transcripts.json
 docs/db-handbook/dependency-tree.json
@@ -162,6 +161,7 @@ docs/source-acquisition/source/app/controllers/start_form_email_2fa_send_control
 docs/source-acquisition/source/app/controllers/start_form_resubmit_controller.rb
 docs/source-acquisition/source/app/controllers/start_form_self_controller.rb
 docs/source-acquisition/source/app/controllers/storage_settings_controller.rb
+docs/source-acquisition/source/app/controllers/submission_documents_metadata_controller.rb
 docs/source-acquisition/source/app/controllers/submission_events_controller.rb
 docs/source-acquisition/source/app/controllers/submissions_archived_controller.rb
 docs/source-acquisition/source/app/controllers/submissions_controller.rb
@@ -195,6 +195,7 @@ docs/source-acquisition/source/app/controllers/submitters_resubmit_controller.rb
 docs/source-acquisition/source/app/controllers/submitters_send_email_controller.rb
 docs/source-acquisition/source/app/controllers/template_documents_controller.rb
 docs/source-acquisition/source/app/controllers/template_documents_crop_controller.rb
+docs/source-acquisition/source/app/controllers/template_documents_metadata_controller.rb
 docs/source-acquisition/source/app/controllers/template_documents_modify_controller.rb
 docs/source-acquisition/source/app/controllers/template_documents_page_objects_controller.rb
 docs/source-acquisition/source/app/controllers/template_folders_autocomplete_controller.rb
@@ -297,6 +298,7 @@ docs/source-acquisition/source/app/javascript/elements/set_timezone.js
 docs/source-acquisition/source/app/javascript/elements/set_value.js
 docs/source-acquisition/source/app/javascript/elements/show_on_value.js
 docs/source-acquisition/source/app/javascript/elements/signature_form.js
+docs/source-acquisition/source/app/javascript/elements/submission_search.js
 docs/source-acquisition/source/app/javascript/elements/submit_form.js
 docs/source-acquisition/source/app/javascript/elements/submitter_autocomplete.js
 docs/source-acquisition/source/app/javascript/elements/toggle_attribute.js
@@ -335,6 +337,7 @@ docs/source-acquisition/source/app/javascript/submission_form/number_step.vue
 docs/source-acquisition/source/app/javascript/submission_form/payment_step.vue
 docs/source-acquisition/source/app/javascript/submission_form/phone_data.js
 docs/source-acquisition/source/app/javascript/submission_form/phone_step.vue
+docs/source-acquisition/source/app/javascript/submission_form/search.vue
 docs/source-acquisition/source/app/javascript/submission_form/signature_step.vue
 docs/source-acquisition/source/app/javascript/submission_form/text_step.vue
 docs/source-acquisition/source/app/javascript/submission_form/validate_signature.js
@@ -389,6 +392,7 @@ docs/source-acquisition/source/app/javascript/template_builder/payment_settings.
 docs/source-acquisition/source/app/javascript/template_builder/preview.vue
 docs/source-acquisition/source/app/javascript/template_builder/replace.vue
 docs/source-acquisition/source/app/javascript/template_builder/revisions_modal.vue
+docs/source-acquisition/source/app/javascript/template_builder/search.vue
 docs/source-acquisition/source/app/javascript/template_builder/selection_box.vue
 docs/source-acquisition/source/app/javascript/template_builder/selection_context_menu.vue
 docs/source-acquisition/source/app/javascript/template_builder/upload.vue
@@ -510,6 +514,7 @@ docs/source-acquisition/source/app/views/icons/_checkbox.html.erb
 docs/source-acquisition/source/app/views/icons/_checks.html.erb
 docs/source-acquisition/source/app/views/icons/_chevron_down.html.erb
 docs/source-acquisition/source/app/views/icons/_chevron_left.html.erb
+docs/source-acquisition/source/app/views/icons/_chevron_up.html.erb
 docs/source-acquisition/source/app/views/icons/_circle_arrow_left.html.erb
 docs/source-acquisition/source/app/views/icons/_circle_arrow_right.html.erb
 docs/source-acquisition/source/app/views/icons/_circle_check.html.erb
@@ -754,6 +759,7 @@ docs/source-acquisition/source/app/views/submissions/_logo.html.erb
 docs/source-acquisition/source/app/views/submissions/_message_fields.html.erb
 docs/source-acquisition/source/app/views/submissions/_phone_form.html.erb
 docs/source-acquisition/source/app/views/submissions/_preview_tags.html.erb
+docs/source-acquisition/source/app/views/submissions/_search.html.erb
 docs/source-acquisition/source/app/views/submissions/_send_email.html.erb
 docs/source-acquisition/source/app/views/submissions/_send_email_base.html.erb
 docs/source-acquisition/source/app/views/submissions/_send_sms.html.erb
@@ -1019,6 +1025,7 @@ docs/source-acquisition/source/db/migrate/20261025120002_add_submitters_template
 docs/source-acquisition/source/db/migrate/20261101120000_add_accounts_created_at_index.rb
 docs/source-acquisition/source/db/migrate/20261102120000_add_submission_events_account_event_type_created_at_index.rb
 docs/source-acquisition/source/db/migrate/20261120120000_add_templates_account_id_id_index.rb
+docs/source-acquisition/source/db/migrate/20261126120000_add_templates_account_folder_statistics.rb
 docs/source-acquisition/source/db/schema.rb
 docs/source-acquisition/source/docker-compose.yml
 docs/source-acquisition/source/docs/api/csharp.md

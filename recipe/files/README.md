@@ -1,6 +1,6 @@
-# Build kit for `readystack/docuseal:3.4.0-CE-alpine-r2`
+# Build kit for `readystack/docuseal:3.4.1-CE-alpine-r1`
 
-This archive rebuilds the linux/amd64 image `readystack/docuseal:3.4.0-CE-alpine-r2` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:414b591a2ced19df14105efa4af7bdca2d431052c1b4b969bbe5242a9383b826` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/docuseal:3.4.1-CE-alpine-r1` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:4fa1aa58e850ce5626f86ff34415b368685b37b77d88fdb2beddffa8249e2479` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/docuseal; the product page is https://readystack.dev/products/docuseal.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-docuseal-3.4.0-CE-alpine-r2.tar.gz    # -p keeps each file's mode
-cd 3.4.0-CE-alpine-r2
+tar -xpzf ReadyStack-docuseal-3.4.1-CE-alpine-r1.tar.gz    # -p keeps each file's mode
+cd 3.4.1-CE-alpine-r1
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-docuseal-3.4.0-CE-alpine-r2.rebuild.json.sigstore https://readystack.dev/api/kit/docuseal/3.4.0-CE-alpine-r2/files/ReadyStack-docuseal-3.4.0-CE-alpine-r2.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-docuseal-3.4.0-CE-alpine-r2.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-docuseal-3.4.1-CE-alpine-r1.rebuild.json.sigstore https://readystack.dev/api/kit/docuseal/3.4.1-CE-alpine-r1/files/ReadyStack-docuseal-3.4.1-CE-alpine-r1.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-docuseal-3.4.1-CE-alpine-r1.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

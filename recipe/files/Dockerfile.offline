@@ -1,5 +1,5 @@
 # =====================================================================
-# L-009 HERMETIC OFFLINE BUILD (DocuSeal 3.4.0, AGPL-3.0). Run by build_kit's
+# L-009 HERMETIC OFFLINE BUILD (DocuSeal 3.4.1, AGPL-3.0). Run by build_kit's
 # L-009 buildx:  docker buildx build --network=none --attest ... --push <ctx>
 #
 # Pinned-public-base + fully-vendored (no network at build). ALPINE build: instead
@@ -18,7 +18,7 @@
 # Dockerfile and Dockerfile.offline are copies of Dockerfile.offline.pinned.
 # =====================================================================
 FROM ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67
-ARG SOURCE_DATE_EPOCH=1796119122
+ARG SOURCE_DATE_EPOCH=1796329616
 ENV RAILS_ENV=production \
     BUNDLE_WITHOUT="development:test" \
     OPENSSL_CONF=/etc/openssl_legacy.cnf \
@@ -27,7 +27,7 @@ ENV RAILS_ENV=production \
     VIPS_MAX_COORD=17000 \
     VIPS_BLOCK_UNTRUSTED=1 \
     MALLOC_CONF=dirty_decay_ms:1000,narenas:2,background_thread:true
-# MALLOC_CONF: upstream 3.4.0's own ENV (its Dockerfile keeps `LD_PRELOAD=/usr/lib/libjemalloc.so.2` commented out, so
+# MALLOC_CONF: upstream 3.4.1's own ENV (its Dockerfile keeps `LD_PRELOAD=/usr/lib/libjemalloc.so.2` commented out, so
 # jemalloc is installed and not preloaded; this image does the same).
 
 # Lay down the vendored trees with `ADD` (buildkit NATIVE tar extraction) — NOT a
@@ -67,15 +67,15 @@ RUN : "${SOURCE_DATE_EPOCH:?}" && \
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="DocuSeal"
 LABEL org.opencontainers.image.description="DocuSeal document signing on Alpine (upstream's base): non-root Puma with embedded Sidekiq and Redis, SQLite by default"
-LABEL org.opencontainers.image.version="3.4.0-CE-alpine-r2"
+LABEL org.opencontainers.image.version="3.4.1-CE-alpine-r1"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/docuseal"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="docuseal"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-ruby"
-LABEL com.readystack.license.disclosure="This image includes DocuSeal (https://github.com/docusealco/docuseal), licensed under AGPL-3.0-only with an additional term under section 7(b) (LICENSE_ADDITIONAL_TERMS): a covered work must retain the original DocuSeal attribution in interactive user interfaces, and this image retains it. Modifications: the build writes the release version (3.4.0) into .version, which upstream's tag ships empty and upstream's own release workflow fills the same way; full diff of every upstream file the build changes at https://readystack.dev/source/docuseal/3.4.0/docuseal-3.4.0-readystack.patch. The image leaves out files of upstream's tree the running application does not load (tests, documentation and development configuration among them). Operating-system packages come from Alpine's archive, unmodified."
-LABEL org.opencontainers.image.revision="15b6e77ef8ef63442382acea9b8f238998dad777"
+LABEL com.readystack.license.disclosure="This image includes DocuSeal (https://github.com/docusealco/docuseal), licensed under AGPL-3.0-only with an additional term under section 7(b) (LICENSE_ADDITIONAL_TERMS): a covered work must retain the original DocuSeal attribution in interactive user interfaces, and this image retains it. Modifications: the build writes the release version (3.4.1) into .version, which upstream's tag ships empty and upstream's own release workflow fills the same way, and raises websocket-driver in Gemfile.lock from 0.8.2 to a release that fixes CVE-2026-140011, CVE-2026-140015 and CVE-2026-140016 (websocket-extensions, which it requires, moves with it); full diff of every upstream file the build changes at https://readystack.dev/source/docuseal/3.4.1/docuseal-3.4.1-readystack.patch. The image leaves out files of upstream's tree the running application does not load (tests, documentation and development configuration among them). Operating-system packages come from Alpine's archive, unmodified."
+LABEL org.opencontainers.image.revision="50e7ff77b78971eca82ba9a11a44288bfea9e021"
 LABEL readystack.upstream.source="https://github.com/docusealco/docuseal"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/docuseal"
 LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/docuseal#readme"

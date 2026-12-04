@@ -1,11 +1,11 @@
 {
  "schema": "readystack.recipe.v1",
  "slug": "docuseal",
- "tag": "3.4.0-CE-alpine-r2",
- "tarball": "ReadyStack-docuseal-3.4.0-CE-alpine-r2.tar.gz",
- "tarball_sha256": "faf875e06a492250a2ada4a63151235c405388b58dc9bc7b6efe3381eaa7ca34",
- "kit_root": "3.4.0-CE-alpine-r2",
- "generated_at": "2026-12-02T01:12:08Z",
+ "tag": "3.4.1-CE-alpine-r1",
+ "tarball": "ReadyStack-docuseal-3.4.1-CE-alpine-r1.tar.gz",
+ "tarball_sha256": "8cfdb7a696ebb54620eb91b11600d221e97e450351574b16b74e60b5e5d060e4",
+ "kit_root": "3.4.1-CE-alpine-r1",
+ "generated_at": "2026-12-04T13:48:21Z",
  "generator": "KitForge release/recipe_publish.py",
  "dockerfile": "Dockerfile.offline.pinned",
  "build_script": "BUILD_OFFLINE.sh",
@@ -13,16 +13,16 @@
  "pins": {
   "upstream": {
    "repo": "https://github.com/docusealco/docuseal",
-   "ref": "3.4.0",
-   "commit": "15b6e77ef8ef63442382acea9b8f238998dad777",
-   "url": "https://github.com/docusealco/docuseal/tree/15b6e77ef8ef63442382acea9b8f238998dad777",
+   "ref": "3.4.1",
+   "commit": "50e7ff77b78971eca82ba9a11a44288bfea9e021",
+   "url": "https://github.com/docusealco/docuseal/tree/50e7ff77b78971eca82ba9a11a44288bfea9e021",
    "from": "docs/provenance/BUILD_RECIPE.json"
   },
   "fetches": [
    {
     "kind": "git",
     "url": "https://github.com/docusealco/docuseal",
-    "ref": "3.4.0"
+    "ref": "3.4.1"
    },
    {
     "kind": "http",
@@ -61,14 +61,14 @@
    "buildkit_image_digest": "sha256:e0e67ea9c4bb07bdef683e29f70f3b623d1eb9c82274a9ec04e6bb0511449fb0"
   },
   "build_method": "source-rebuild-ruby",
-  "source_date_epoch": 1796119122,
-  "source_date_epoch_utc": "2026-12-01T09:58:42Z",
+  "source_date_epoch": 1796329616,
+  "source_date_epoch_utc": "2026-12-03T20:26:56Z",
   "target": {
-   "image_manifest_digest": "sha256:414b591a2ced19df14105efa4af7bdca2d431052c1b4b969bbe5242a9383b826",
-   "config_digest": "sha256:dcef6a3e7c4589753ccab18a4efc23dee05e497eed9778931cb091cd6c0d9235",
-   "image": "readystack/docuseal:3.4.0-CE-alpine-r2"
+   "image_manifest_digest": "sha256:4fa1aa58e850ce5626f86ff34415b368685b37b77d88fdb2beddffa8249e2479",
+   "config_digest": "sha256:3eb188ec82ce0027b484cc51162c9bbe09fa74b3324051b7d7d1fa9e2dc32ad3",
+   "image": "readystack/docuseal:3.4.1-CE-alpine-r1"
   },
-  "checksummed_files": 1242
+  "checksummed_files": 1249
  },
  "files": [
   {
@@ -88,9 +88,9 @@
   },
   {
    "path": "CHECKSUMS.sha256",
-   "size": 170752,
-   "sha256": "986f0edf6b4d4e8fc1e687aeab4eacf1e9a39d179cc1ce7a2df4bf5d712f7a85",
-   "lines": 1242,
+   "size": 171838,
+   "sha256": "8c2bcb1b1fffc94565a1d4ec092e9502ae58ea03fc995627d5f64c58a9e33f80",
+   "lines": 1249,
    "public": "account"
   },
   {
@@ -102,65 +102,65 @@
   },
   {
    "path": "Dockerfile",
-   "size": 7117,
-   "sha256": "b9248a3b1c958607f3ab1b66e550848640c33a2fae9fec79abf6821aa998ba3e",
+   "size": 7307,
+   "sha256": "fea8b7a65d2b589a1e8f6767103b91c0f7be13ed3c3fcb2de81e46e936e48147",
    "lines": 87,
    "public": "account"
   },
   {
    "path": "Dockerfile.offline",
-   "size": 7117,
-   "sha256": "b9248a3b1c958607f3ab1b66e550848640c33a2fae9fec79abf6821aa998ba3e",
+   "size": 7307,
+   "sha256": "fea8b7a65d2b589a1e8f6767103b91c0f7be13ed3c3fcb2de81e46e936e48147",
    "lines": 87,
    "public": "account"
   },
   {
    "path": "Dockerfile.offline.pinned",
-   "size": 7117,
-   "sha256": "b9248a3b1c958607f3ab1b66e550848640c33a2fae9fec79abf6821aa998ba3e",
+   "size": 7307,
+   "sha256": "fea8b7a65d2b589a1e8f6767103b91c0f7be13ed3c3fcb2de81e46e936e48147",
    "lines": 87,
    "public": "preview",
    "preview_lines": 24
   },
   {
    "path": "Dockerfile.vendor",
-   "size": 25500,
-   "sha256": "67352f751aa5012870d35aa2fe5239809e0ab9c6213e43730de28d481295a9fd",
-   "lines": 305,
+   "size": 26255,
+   "sha256": "88ff736adc71041e8777420bda545feae02ad893437f21410167e8d404cf11cc",
+   "lines": 312,
    "public": "account"
   },
   {
    "path": "FILE_MODES.tsv",
-   "size": 98961,
-   "sha256": "d0d0bdeaa5443b9bf456fdb990407d342eb28c5f74eee6917a84798d254e63d8",
-   "lines": 1393,
+   "size": 99599,
+   "sha256": "6677f58016b7e66525cec180777b97a37a80269574d5fd7f1aeb0b7f7f7023e2",
+   "lines": 1400,
    "public": "account"
   },
   {
    "path": "MANIFEST.txt",
-   "size": 86326,
-   "sha256": "77469453cf47866c66bd53a9d887f0435113cc794f66ef6f7e50240b8dcbb56d",
-   "lines": 1244,
+   "size": 86936,
+   "sha256": "e3ad92d768fe58696ef380ae9ddea08dc8a57dd61fd23e94361015c43ae0bc8a",
+   "lines": 1251,
    "public": "account"
   },
   {
    "path": "README.md",
    "size": 3433,
-   "sha256": "3e999df4ba806dfd3ec23923f1bcf3e578b37226b017604b597ac942a6b9ce80",
+   "sha256": "39aee09eec8c68e0a1d6bdb860fb29ab1c66b9caa586795581c3e87bdec6c381",
    "lines": 41,
    "public": "account"
   },
   {
    "path": "SOURCE_DATE_EPOCH.txt",
    "size": 11,
-   "sha256": "6dc32b1e7f30523358d5e08ea5c0021efe4f1466747c4bedfdbf7dc10e4fc13d",
+   "sha256": "757e2eb2f48fa0f1b6805167b475421d37ce077557b665f560e1aca973e1da1d",
    "lines": 1,
    "public": "full"
   },
   {
    "path": "TARGET_DIGEST.txt",
    "size": 272,
-   "sha256": "a273222da3048488eb08caf638b65b54b4d1aa7dd9cc638366bc0e635a1af7fa",
+   "sha256": "1116b25010bb216108a1dad1c823dfa28049c3589d1219628db2e9a1e6829ab8",
    "lines": 6,
    "public": "full"
   },
@@ -174,21 +174,21 @@
   {
    "path": "docs/PROVENANCE.md",
    "size": 3090,
-   "sha256": "a92a4718210d5e7d00c76c1d87e615d630b2d57401b9c5139556690eba67b2cb",
+   "sha256": "243796ce781a37ed28992b936033e486cf60f670a9078b47ad9800973a6d8751",
    "lines": 37,
    "public": "account"
   },
   {
    "path": "docs/REBUILD.md",
    "size": 6054,
-   "sha256": "270703ac6cf64a22fdaa818e589622285d2c22e97d3473b4eab6f5749986f007",
+   "sha256": "30b77a0941bc87fa56e9e4e86018d96d0a2ea893111665ef703b182d794b6d63",
    "lines": 60,
    "public": "account"
   },
   {
    "path": "docs/VERIFY.md",
    "size": 2004,
-   "sha256": "1fc54de31c8618376a45912d0197c753254f47a8bb686c1c180b0610574c429a",
+   "sha256": "24be7a79975ef3b4f8335b9b5138291cbfc128361d1d149931b396434b4e3fcf",
    "lines": 34,
    "public": "account"
   },
@@ -201,29 +201,29 @@
   },
   {
    "path": "docs/provenance/BUILD_RECIPE.json",
-   "size": 16460,
-   "sha256": "51eee2021bf680fbf3053396ca39fd2614c5db1c736052b0bcf1bb73229a1a03",
+   "size": 16536,
+   "sha256": "3e132d4d713706c0e63da8a5237faa313f6d6bc5045088a52f471d34bd5ccf81",
    "lines": 374,
    "public": "account"
   },
   {
    "path": "docs/provenance/CUSTODY_INPUTS.json",
    "size": 651,
-   "sha256": "987c08d6fa5ad2fc91b401041f52e9055004d6749209f7be283e2d6ed00d2f34",
+   "sha256": "4a6356cd159d16c31d2a2f2832895ed4a610cb59e908a8cc70914784146ee7f9",
    "lines": 17,
    "public": "account"
   },
   {
    "path": "docs/provenance/SOURCE_FILE_MANIFEST.json",
-   "size": 55317,
-   "sha256": "0727f745c1df8054187db23d6c89d05f79a55b63fbe0def97c714b27903127a1",
-   "lines": 1150,
+   "size": 55766,
+   "sha256": "37022bcd7652743872e82dd24cbd8ecf1a02f0fc0cdbb1af7706f43bf9090611",
+   "lines": 1158,
    "public": "account"
   },
   {
    "path": "docs/provenance/SOURCE_TREE_HASH.json",
    "size": 309,
-   "sha256": "55e4348fcbea7e42522d250ad519cc5296977d5f0552c303db49af35f7ebb733",
+   "sha256": "6e9e84ea7c4e9dd3a76945ec9c88d1228d2c3da9b4d1f97b895a82271dc46d28",
    "lines": 9,
    "public": "full"
   },
@@ -236,15 +236,15 @@
   },
   {
    "path": "docs/provenance/TOOLCHAIN.lock",
-   "size": 15870,
-   "sha256": "13f605451b134abecaed6812cf830ac6abdd1ed03b8ced899b2edcda73121400",
+   "size": 15946,
+   "sha256": "0331aa5246ca577d8066af654cf6d5a5694035099defdfa6b69f8db413e341d7",
    "lines": 382,
    "public": "account"
   },
   {
    "path": "rebuild.json",
    "size": 1158,
-   "sha256": "7e73b9b8925dc85077fe08b370da3a27d05794d1bc1f0ea30c1e4d3f1912c757",
+   "sha256": "83312f8a02d7452b9877a2af4b1511fa32780e3aeb737120948e91f08967f931",
    "lines": 33,
    "public": "account"
   },
@@ -263,8 +263,8 @@
    "bytes": 52667759
   },
   "docs": {
-   "files": 1204,
-   "bytes": 9495343
+   "files": 1211,
+   "bytes": 9082570
   },
   "toolchain": {
    "files": 1,
@@ -272,7 +272,7 @@
   },
   "vendored": {
    "files": 5,
-   "bytes": 207448868
+   "bytes": 207530473
   }
  },
  "redacted_files": 0

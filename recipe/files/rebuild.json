@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796119122,
-    "tree_hash": "sha256:46948b235bfef25231c8a1b6cf22a143caed0ca6a2a019c8cc5ecbfd2af66efe"
+    "source_date_epoch": 1796329616,
+    "tree_hash": "sha256:01d36fac5a2c8def4fce6925959f4271e9b25dcb978420ccfdb200cec12bc117"
   },
   "probe": {
     "http_path": "/up",
@@ -26,8 +26,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:dcef6a3e7c4589753ccab18a4efc23dee05e497eed9778931cb091cd6c0d9235",
-    "image_manifest_digest": "sha256:414b591a2ced19df14105efa4af7bdca2d431052c1b4b969bbe5242a9383b826",
-    "name": "docker.io/readystack/docuseal:3.4.0-CE-alpine-r2"
+    "config_digest": "sha256:3eb188ec82ce0027b484cc51162c9bbe09fa74b3324051b7d7d1fa9e2dc32ad3",
+    "image_manifest_digest": "sha256:4fa1aa58e850ce5626f86ff34415b368685b37b77d88fdb2beddffa8249e2479",
+    "name": "docker.io/readystack/docuseal:3.4.1-CE-alpine-r1"
   }
 }
