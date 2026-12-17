@@ -1,9 +1,9 @@
 {
   "bases": [
     {
-      "digest": "sha256:cd71a87f6e76a9e2570b33a0928ee0843a20adb6d0326ccca083e325b785e4e7",
-      "layout": "bases/ruby_4.0.10-alpine_da0116fbea65.oci",
-      "ref": "ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67"
+      "digest": "sha256:116b27bdc5453ebb6f185d635b64cda3ab95415035b9467f8f21622762fbfe2f",
+      "layout": "bases/ruby_4.0.10-alpine_579f688444f8.oci",
+      "ref": "ruby:4.0.10-alpine@sha256:579f688444f89d9cbe8614d14b07d30fa08b442a80558fe17d1a9e350966b525"
     }
   ],
   "engine": {
@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796329616,
-    "tree_hash": "sha256:01d36fac5a2c8def4fce6925959f4271e9b25dcb978420ccfdb200cec12bc117"
+    "source_date_epoch": 1797501643,
+    "tree_hash": "sha256:a406fbf2d80475a4954aa8f030f54338c9169f67dbfb255c12ce71059039db62"
   },
   "probe": {
     "http_path": "/up",
@@ -26,8 +26,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:3eb188ec82ce0027b484cc51162c9bbe09fa74b3324051b7d7d1fa9e2dc32ad3",
-    "image_manifest_digest": "sha256:4fa1aa58e850ce5626f86ff34415b368685b37b77d88fdb2beddffa8249e2479",
-    "name": "docker.io/readystack/docuseal:3.4.1-CE-alpine-r1"
+    "config_digest": "sha256:9137b918662531a31b6bd0b55312c88cf1717321f7a32b22567a6fbf5940f62e",
+    "image_manifest_digest": "sha256:783b7b87b3bfb4471d993d125b15098db2137c58c0e9270b2a0434abd81f2ff2",
+    "name": "docker.io/readystack/docuseal:3.4.1-CE-alpine-r2"
   }
 }

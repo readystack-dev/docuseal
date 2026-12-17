@@ -1,11 +1,11 @@
 {
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1420,
+  "chain_id": 1665,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67",
+      "digest": "sha256:579f688444f89d9cbe8614d14b07d30fa08b442a80558fe17d1a9e350966b525",
       "ref": "ruby:4.0.10-alpine",
       "role": "base"
     }
@@ -31,9 +31,9 @@
     "commit_epoch": 1796042463,
     "ref": "3.4.1",
     "repo": "https://github.com/docusealco/docuseal",
-    "source_date_epoch": 1796329616,
+    "source_date_epoch": 1797501643,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.4.1-CE-alpine-r1 was cut (2026-12-03T20:26:56Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 50e7ff77b789, dated 2026-11-30T12:41:03Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 3.4.1-CE-alpine-r2 was cut (2026-12-17T10:00:43Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 50e7ff77b789, dated 2026-11-30T12:41:03Z (source.commit_epoch).",
     "vendor_closures": [
       {
         "dest": "/tmp/gems",

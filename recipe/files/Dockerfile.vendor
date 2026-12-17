@@ -15,7 +15,7 @@
 # =====================================================================
 
 # --- 1) blobs: fonts + ONNX field-detection model + musl pdfium (upstream) ----
-FROM ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67 AS download
+FROM ruby:4.0.10-alpine@sha256:579f688444f89d9cbe8614d14b07d30fa08b442a80558fe17d1a9e350966b525 AS download
 WORKDIR /fonts
 # Every blob is checked against a sha256 (read 2026-11-02). model_704_int8.onnx and pdfium: the digests GitHub lists for
 # those release assets. The DancingScript files and Noto's LICENSE: pinned to the commit their branch named on 2026-11-02
@@ -54,7 +54,7 @@ RUN git clone --depth 1 --branch 3.4.1 https://github.com/docusealco/docuseal /s
     rm -rf /src/.git
 
 # --- 2) webpack: Vue/Tailwind assets via yarn + shakapacker (upstream) --------
-FROM ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67 AS webpack
+FROM ruby:4.0.10-alpine@sha256:579f688444f89d9cbe8614d14b07d30fa08b442a80558fe17d1a9e350966b525 AS webpack
 ENV RAILS_ENV=production
 ENV NODE_ENV=production
 WORKDIR /app
@@ -184,7 +184,7 @@ COPY --from=src /src/app/views ./app/views
 RUN printf '%s\n' "gem 'shakapacker', '9.7.0'" > Gemfile && ./bin/shakapacker
 
 # --- 3) app build (upstream app stage) + Grade-A fixes + export tars ----------
-FROM ruby:4.0.10-alpine@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67 AS build
+FROM ruby:4.0.10-alpine@sha256:579f688444f89d9cbe8614d14b07d30fa08b442a80558fe17d1a9e350966b525 AS build
 ENV RAILS_ENV=production
 ENV BUNDLE_WITHOUT="development:test"
 ENV OPENSSL_CONF=/etc/openssl_legacy.cnf

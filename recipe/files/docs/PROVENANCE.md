@@ -1,4 +1,4 @@
-# Provenance — DocuSeal (`3.4.1-CE-alpine-r1`)
+# Provenance — DocuSeal (`3.4.1-CE-alpine-r2`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -14,18 +14,18 @@ Every item below is copied from a record in this archive; the record is named in
 - Method: `source-rebuild-ruby`; base image `ruby:4.0.10-alpine`
 - Built with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
 - Not compiled here, shipped as upstream's prebuilt files: the PDFium library (docusealco/pdfium-binaries, sha256-checked) and the field-detection ONNX model (docusealco/fields-detection) are DocuSeal's own prebuilt releases, downloaded by the vendor stage; the WordCraft library that converts Word documents to PDF (libwordcraft.so) is the prebuilt x86_64-linux-musl build inside DocuSeal's wordcraft gem (MIT, docusealco/wordcraft-ruby; the engine is storytold/wordcraft, Apache-2.0 or MIT), installed by Bundler from the version upstream's Gemfile.lock pins (0.11.0)
-- SOURCE_DATE_EPOCH: `1796329616` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1797501643` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/docuseal:3.4.1-CE-alpine-r1` — index digest `sha256:4f5c135b2b0049b3bf8786260a3c5b2082d87589b5a74f52e5a094c62d81a5f8` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:4fa1aa58e850ce5626f86ff34415b368685b37b77d88fdb2beddffa8249e2479` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/docuseal:3.4.1-CE-alpine-r2` — index digest `sha256:ea6dc7dbcf5aedaf8f6b24cc6962ddcffba67adbf65259b0b6d7f194b41d3c3c` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:783b7b87b3bfb4471d993d125b15098db2137c58c0e9270b2a0434abd81f2ff2` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/docuseal:3.4.1-CE-alpine-r1`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/docuseal:3.4.1-CE-alpine-r2`
 
 ## Pinned inputs, and why
 
@@ -33,5 +33,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-docuseal-3.4.1-CE-alpine-r1.trail.json`, published beside this archive and signed with the release key (`ReadyStack-docuseal-3.4.1-CE-alpine-r1.trail.json.sigstore`), and readable at https://readystack.dev/products/docuseal/trail/3.4.1-CE-alpine-r1.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-docuseal-3.4.1-CE-alpine-r2.trail.json`, published beside this archive and signed with the release key (`ReadyStack-docuseal-3.4.1-CE-alpine-r2.trail.json.sigstore`), and readable at https://readystack.dev/products/docuseal/trail/3.4.1-CE-alpine-r2.
 
